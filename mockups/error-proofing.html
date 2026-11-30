@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fewer Billing Mistakes</title>
+<style>
+:root{--ink:#111827;--muted:#4b5563;--line:#e5e7eb;--soft:#f3f4f6}
+*{box-sizing:border-box}body{margin:0;background:#e5e7eb;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1{font-size:20px;margin:20px 20px 4px}.lead{margin:0 20px 14px;color:#374151;font-size:14px;max-width:1240px;line-height:1.5}
+.row{display:flex;flex-wrap:wrap;gap:22px;padding:0 20px 26px;align-items:flex-start}
+.phone{width:375px;height:760px;background:#f9fafb;border-radius:28px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.18);position:relative}
+.label{font-weight:800;font-size:15px;margin-bottom:8px}.cap{width:375px;font-size:13px;color:#374151;margin-top:8px;line-height:1.45}.cap b{color:var(--ink)}
+.top{background:#111827;color:#fff;padding:14px 16px;font-weight:800;letter-spacing:2px;font-size:13px}
+.strip{background:#fff;border-bottom:1px solid var(--line);padding:8px 12px;display:flex;gap:6px;overflow:hidden;align-items:center}
+.strip small{font-size:11px;color:#6b7280;font-weight:800;margin-right:2px}
+.pill{border:1.5px solid #d1d5db;border-radius:999px;padding:4px 9px;font-size:12px;font-weight:800;white-space:nowrap}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px}
+.tile{height:86px;border-radius:14px;background:#5b3a29;color:#fff;font-weight:800;padding:9px;font-size:14px}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:22px 22px 0 0;padding:16px}
+.btn{border-radius:12px;padding:13px;text-align:center;font-weight:900;font-size:15px}
+.dark{background:#111827;color:#fff}.out{border:2px solid #111827}.ghost{border:2px solid #e5e7eb;color:#374151}
+.warn{background:#fef3c7;border:2px solid #f59e0b;border-radius:14px;padding:12px;margin-bottom:10px}
+.line{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--soft);font-size:15px}
+.chk{width:24px;height:24px;border-radius:7px;border:2px solid #9ca3af;display:inline-grid;place-items:center;margin-right:9px;font-size:14px;font-weight:900}
+.chk.on{background:#16a34a;border-color:#16a34a;color:#fff}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;margin:10px 12px}
+.big{font-size:26px;font-weight:900}
+.tag{border-radius:999px;padding:2px 8px;font-size:11.5px;font-weight:800}
+.page{padding:12px}
+.sec{font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin:12px 0 5px}
+</style></head><body>
+<h1>Fewer billing mistakes (no QR needed)</h1>
+<p class="lead">Fixes for the problems you found while checking sales: an order added twice from both phones, UPI payments matched against GPay by hand, two people paying separately for one order, and a forgotten item billed short.</p>
+<div class="row">
+
+<div><div class="label">1 · Added twice? The app asks</div>
+<div class="phone"><div class="top">BLACK SHEEP</div>
+<div class="strip"><small>JUST ADDED</small><span class="pill">#24 · 2× Latte ₹240 · Manna · 1 min</span><span class="pill">#23 · Mocha ₹150</span></div>
+<div class="tiles"><div class="tile">Latte</div><div class="tile" style="background:#8b5a2b">Americano</div><div class="tile" style="background:#8b5a2b">Mocha</div></div>
+<div class="dim"></div>
+<div class="sheet">
+<div class="warn"><b style="font-size:16px">⚠️ Looks like this was just added</b><div style="font-size:14px;margin-top:4px">#24 · <b>2× Latte (Hot) · ₹240</b><br>added by Manna on the other phone, 1 min ago</div></div>
+<div class="btn dark" style="margin-bottom:8px">Don't add, it's the same order</div>
+<div class="btn out">It's a new order, add it</div>
+</div></div>
+<div class="cap">Before saving, the app checks for the <b>same items and total in the last 3 minutes</b> from either phone. The <b>"Just added" strip</b> at the top of the POS shows the last few orders so you can see what the other person entered.</div></div>
+
+<div><div class="label">2 · Pay separately (two people, one order)</div>
+<div class="phone"><div class="top">BLACK SHEEP</div><div class="dim"></div>
+<div class="sheet" style="top:70px">
+<div style="display:flex;justify-content:space-between;font-weight:900;font-size:18px"><span>Pay separately</span><span style="color:#6b7280">✕</span></div>
+<div style="font-size:13px;color:#4b5563;margin:4px 0 10px">Tap what the first person is paying for</div>
+<div class="line"><span><span class="chk on">✓</span>Latte (Hot)</span><b>₹120</b></div>
+<div class="line"><span><span class="chk on">✓</span>Avocado toast</span><b>₹220</b></div>
+<div class="line"><span><span class="chk"></span>Iced Mocha</span><b>₹170</b></div>
+<div class="line"><span><span class="chk"></span>Cookie</span><b>₹60</b></div>
+<div style="background:#f3f4f6;border-radius:12px;padding:10px;margin:12px 0;display:flex;justify-content:space-between;font-weight:900"><span>Person 1 pays</span><span>₹340</span></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div class="btn dark">UPI ₹340</div><div class="btn out">Cash ₹340</div></div>
+<div style="font-size:13px;color:#4b5563;margin-top:10px;text-align:center">Then person 2 pays the rest: <b>₹230</b></div>
+<div style="margin-top:12px;font-size:12.5px;color:#4b5563;background:#f9fafb;border-radius:10px;padding:8px"><b>On the order:</b> one order #25 · ₹570 · paid <b>UPI ₹340 + Cash ₹230</b></div>
+</div></div>
+<div class="cap">From the cart: <b>Pay separately</b>. Pick the first person's items and take their payment, then the second person pays the rest. It stays one order with two payments, and Sales counts each payment correctly.</div></div>
+
+<div><div class="label">3 · Forgot an item? Collect the difference</div>
+<div class="phone"><div class="top">ORDERS</div><div class="dim"></div>
+<div class="sheet">
+<div style="font-weight:900;font-size:18px">Order #22 updated</div>
+<div style="font-size:14px;color:#4b5563;margin:3px 0 12px">You added <b>1× Cookie (₹60)</b> to an order that was already paid.</div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;background:#fef3c7;border-radius:12px;padding:12px;margin-bottom:12px"><span style="font-weight:800">Still to collect</span><span class="big">₹60</span></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px"><div class="btn dark">Got it by UPI</div><div class="btn out">Got it in cash</div></div>
+<div class="btn ghost">Not collected (customer left)</div>
+<div style="font-size:12.5px;color:#4b5563;margin-top:10px">"Not collected" is kept on the order and shows in the day's check as <b>₹60 short</b>.</div>
+</div></div>
+<div class="cap">Adding a forgotten item later (✏️ → + Add item) now asks <b>how the extra was paid</b>. The money is recorded properly, and anything not collected is visible instead of quietly missing.</div></div>
+
+<div><div class="label">4 · Check before taking money</div>
+<div class="phone"><div class="top">BLACK SHEEP</div><div class="dim"></div>
+<div class="sheet">
+<div style="font-weight:900;font-size:18px;margin-bottom:8px">Review &amp; pay · 3 items</div>
+<div class="line"><span><b>2×</b> Latte (Hot)</span><b>₹240</b></div>
+<div class="line"><span><b>1×</b> Avocado toast</span><b>₹220</b></div>
+<div style="display:flex;justify-content:space-between;font-weight:900;font-size:18px;margin:12px 0"><span>Total</span><span>₹460</span></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div class="btn dark">UPI · 3 items<br><span style="font-size:18px">₹460</span></div><div class="btn out">Cash · 3 items<br><span style="font-size:18px">₹460</span></div></div>
+<div style="display:flex;gap:6px;margin-top:10px;justify-content:center"><span class="pill">Split cash + UPI</span><span class="pill">Pay separately</span></div>
+</div></div>
+<div class="cap">The pay buttons show the <b>number of items and the total</b>, so saying it back to the customer ("3 items, ₹460") catches a missing item before you take the money.</div></div>
+
+<div><div class="label">5 · Day check: UPI tick-off + cash count</div>
+<div class="phone"><div class="page">
+<div style="font-size:20px;font-weight:900">Day check · Sun 29 Nov</div>
+<div class="card" style="margin:10px 0"><div style="display:flex;justify-content:space-between"><b>UPI</b><span style="font-size:13px;color:#4b5563">tick as you find each in GPay</span></div>
+<div style="display:flex;height:10px;border-radius:5px;overflow:hidden;margin:8px 0;background:#e5e7eb"><span style="width:78%;background:#16a34a"></span></div>
+<div style="font-size:13px"><b style="color:#15803d">Matched ₹3,420</b> (14) · <b style="color:#b91c1c">Not found yet ₹960</b> (4)</div></div>
+<div class="sec">UPI orders, newest first</div>
+<div class="line"><span><span class="chk"></span><b>₹240</b> · 6:42 pm · #31 · 2× Latte</span></div>
+<div class="line"><span><span class="chk on">✓</span><b>₹170</b> · 6:30 pm · #30 · Iced Mocha</span></div>
+<div class="line"><span><span class="chk"></span><b>₹340</b> · 6:12 pm · #28 · part of split</span></div>
+<div class="line"><span><span class="chk on">✓</span><b>₹120</b> · 5:55 pm · #27 · Latte</span></div>
+<div class="line" style="color:#b91c1c"><span><span class="chk" style="border-color:#dc2626"></span><b>₹240 ×2</b> · #24 and #25, 1 min apart · <b>check for a double</b></span></div>
+<div class="card" style="margin:12px 0"><b>Cash count</b>
+<div style="display:flex;justify-content:space-between;font-size:14px;margin-top:6px"><span>Expected in drawer</span><b>₹1,540</b></div>
+<div style="display:flex;justify-content:space-between;font-size:14px;align-items:center;margin-top:4px"><span>You counted</span><span style="border:1.5px solid #d1d5db;border-radius:8px;padding:4px 10px;font-weight:900">₹1,480</span></div>
+<div style="display:flex;justify-content:space-between;font-size:14px;margin-top:6px;color:#b91c1c;font-weight:900"><span>Difference</span><span>−₹60</span></div></div>
+</div></div>
+<div class="cap">Admin → <b>Day check</b>. Scroll GPay and <b>tick each UPI amount</b> on the list (matched by amount and time). The app shows what's still unmatched and <b>flags lookalike orders</b> that might be doubles. Then type the cash counted to see the difference. Ticks are shared by both phones.</div></div>
+
+</div>
+<h1 style="font-size:17px">Also possible (optional)</h1>
+<p class="lead">A make-check when marking an order Done: tick each drink as it's made, which catches "made 3, billed 2". It's useful when it's quiet, and can be switched off for rush hours.</p>
+</body></html>
