@@ -4,66 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Black Sheep Café</title>
-<meta name="description" content="Black Sheep café: specialty coffee, tea and coolers. Event and party orders, and order from your table.">
+<meta name="description" content="Black Sheep, Indore: manual brew coffee, moka pots and gourmet food. Open 6 to 11 pm, closed Mondays.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 <style>
-/* VOICE occasion: a friendly neighbourhood café, warm and a little cheeky
-   IDEA the café's own paper menu card and a hillside of sheep, one of them black
-   PICTURE a wide hillside panorama: a flock of white sheep, one big black sheep with a steaming cup
-   COLOUR white ground, espresso brown leads, steel blue support (from the POS), coral accent
-   TYPE Fraunces 900 for the name and headings, DM Sans for text
-   LAYOUT title across the top, scene full width beneath; menu card, events form, visit; phone stacks */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#140d09);--ink:light-dark(#1d130d,#f6efe9);--mut:light-dark(#5c4a40,#c9b8ad);--esp:light-dark(#3b2418,#24160f);--esp2:light-dark(#5b3a29,#3a251a);--blue:light-dark(#2f5d7c,#6fa6cc);--acc:light-dark(#e2553a,#ff7a5c);--card:light-dark(#f6f1ed,#1f1510);--line:light-dark(#e3d8d0,#3a2a20)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
-h2{font-size:clamp(32px,5vw,48px)}
-h3{font-size:22px}
-p{margin:0}
-a{color:inherit}
-.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-nav{position:sticky;top:0;z-index:5;background:var(--esp);color:#fff;padding:10px max(5vw,16px)}
-nav .wrap{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap}
-.logo{font:900 22px Fraunces,Georgia,serif;text-decoration:none;display:flex;align-items:center;gap:8px;margin-right:auto}
-.logo svg{width:30px;height:30px}
-nav a.l{text-decoration:none;font-weight:500;padding:10px 4px;opacity:.9}
-nav a.l:hover{opacity:1;text-decoration:underline}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:16px;font-family:inherit}
-.btn.p{background:var(--acc);color:#fff}
-.btn.g{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
-.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.tab:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.hero{background:var(--esp);color:#fff;padding-bottom:0}
+.hero{padding-bottom:0}
 .hero h1{font-size:clamp(48px,9vw,104px);max-width:12ch}
 .hero .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end}
-.hero .lead{font-size:18px;max-width:46ch;color:#efe3da}
+.hero .lead{font-size:18px;max-width:46ch}
 .hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
 .scene{display:block;width:100%;height:clamp(220px,32vw,400px);margin-top:28px}
 @media(prefers-reduced-motion:no-preference){.steam{animation:rise 3.2s ease-in-out infinite}.steam:nth-child(2){animation-delay:1.1s}.steam:nth-child(3){animation-delay:2.1s}}
 @keyframes rise{0%{transform:translateY(8px);opacity:0}40%{opacity:.85}100%{transform:translateY(-22px);opacity:0}}
-.facts{background:var(--esp2);color:#fff;padding-block:18px}
+.facts{background:#1a1a1a;color:#fff;padding-block:18px;padding-inline:max(5vw,16px)}
 .facts .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:12px 32px}
-.facts b{display:block;font-size:13px;font-weight:500;color:#e6d4c8}
-.facts span{font-weight:700;font-size:17px}
-.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
-.head p{color:var(--mut);max-width:52ch}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
-.tab{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);font:700 15px "DM Sans",sans-serif;cursor:pointer}
-.tab[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 48px}
-.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:16px 0;border-bottom:1px dashed var(--line)}
-.item h3{font-size:20px;display:flex;align-items:center;gap:10px}
-.dot{width:12px;height:12px;border-radius:50%;flex:none}
-.item .pr{font-weight:700;font-size:18px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.item p{grid-column:1/-1;color:var(--mut);font-size:15px}
-.tags{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
-.tags span{font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--card);color:var(--mut)}
-.note{font-size:13px;color:var(--mut);margin-top:16px}
+.facts b{display:block;font-size:13px;font-weight:500;color:#bdbdbd}
+.facts span,.facts a{font-weight:700;font-size:17px}
+.craft{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16em),1fr));gap:20px}
+.cc{border:1.5px solid var(--ink);border-radius:18px;padding:22px;display:grid;gap:10px;align-content:start}
+.cc svg{width:56px;height:56px}
+.cc p{color:var(--mut)}
+.more{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .events{background:var(--card)}
 .ev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:start}
 .ev ul{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:14px}
@@ -77,26 +40,23 @@ form{background:var(--bg);border:1px solid var(--line);border-radius:18px;paddin
 label{font-weight:700;font-size:15px}
 input,select,textarea{font:16px "DM Sans",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;min-height:46px;width:100%}
 textarea{min-height:92px;resize:vertical}
-.err{color:var(--acc);font-size:14px;font-weight:700;min-height:0}
+.err{font-size:14px;font-weight:700}
 .out{grid-column:1/-1;display:none;gap:12px}
 .out.on{display:grid}
 .out pre{white-space:pre-wrap;margin:0;background:var(--card);border-radius:10px;padding:14px;font:14px/1.5 "DM Sans",sans-serif}
 .out .acts{display:flex;gap:10px;flex-wrap:wrap}
-.qr{background:var(--blue);color:#fff}
 .qrg{display:grid;grid-template-columns:auto minmax(0,1fr);gap:32px 48px;align-items:center}
 .qrg svg{width:clamp(120px,18vw,180px);height:auto;background:#fff;border-radius:16px;padding:12px}
 .qr ol{margin:16px 0 0;padding-left:22px;display:grid;gap:6px;font-size:17px}
-.soon{display:inline-block;background:#fff;color:var(--blue);font-weight:700;font-size:14px;padding:3px 12px;border-radius:999px;margin-bottom:12px}
+.soon{display:inline-block;background:#fff;color:#0b0b0b;font-weight:700;font-size:14px;padding:3px 12px;border-radius:999px;margin-bottom:12px}
 .visit .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:20px}
 .box{border:1px solid var(--line);border-radius:18px;padding:22px}
 .box h3{margin-bottom:10px}
 .hrs{display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:6px 16px}
 .hrs span:nth-child(even){font-weight:700;white-space:nowrap}
-footer{background:var(--esp);color:#efe3da;padding:28px max(5vw,16px)}
-footer .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;align-items:center}
-footer .logo{color:#fff}
+.hrs .off{color:var(--mut)}
 @media(max-width:820px){.hero .top,.ev,.qrg{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){nav a.l{display:none}form{grid-template-columns:minmax(0,1fr)}.hero .lead{font-size:17px}}
+@media(max-width:600px){form{grid-template-columns:minmax(0,1fr)}.hero .lead{font-size:17px}}
 </style>
 </head>
 <body>
@@ -104,10 +64,10 @@ footer .logo{color:#fff}
   <defs>
     <g id="wool"><circle cx="0" cy="0" r="22"/><circle cx="24" cy="-8" r="24"/><circle cx="50" cy="-4" r="23"/><circle cx="70" cy="8" r="20"/><circle cx="12" cy="16" r="20"/><circle cx="40" cy="18" r="22"/><circle cx="64" cy="22" r="18"/></g>
     <g id="sheep">
-      <rect x="10" y="30" width="8" height="34" rx="4" fill="#2a1d17"/><rect x="58" y="30" width="8" height="34" rx="4" fill="#2a1d17"/>
+      <rect x="10" y="30" width="8" height="34" rx="4" fill="#111"/><rect x="58" y="30" width="8" height="34" rx="4" fill="#111"/>
       <use href="#wool"/>
-      <ellipse cx="-14" cy="6" rx="15" ry="19" fill="#2a1d17"/>
-      <ellipse cx="-27" cy="-4" rx="9" ry="5" fill="#2a1d17" transform="rotate(-25 -27 -4)"/>
+      <ellipse cx="-14" cy="6" rx="15" ry="19" fill="#111"/>
+      <ellipse cx="-27" cy="-4" rx="9" ry="5" fill="#111" transform="rotate(-25 -27 -4)"/>
       <circle cx="-19" cy="2" r="2.6" fill="#fff"/>
     </g>
     <g id="mark"><circle cx="15" cy="16" r="8"/><circle cx="23" cy="13" r="8"/><circle cx="21" cy="21" r="7"/><circle cx="13" cy="22" r="6"/><ellipse cx="7" cy="16" rx="5" ry="6.5" fill="#fff"/></g>
@@ -116,47 +76,51 @@ footer .logo{color:#fff}
 
 <nav aria-label="Main">
   <div class="wrap">
-    <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#fff"/><use href="#mark" fill="#1d130d"/></svg>Black Sheep</a>
-    <a class="l" href="#menu">Menu</a>
-    <a class="l" href="#events">Events</a>
-    <a class="l" href="#table">Order at table</a>
-    <a class="l" href="#visit">Visit</a>
-    <a class="btn p" href="#events">Book an event</a>
+    <a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#fff"/><use href="#mark" fill="#0b0b0b"/></svg>Black Sheep</a>
+    <a class="l" href="menu.html">Menu</a>
+    <a class="l h" href="#events">Events</a>
+    <a class="l h" href="#visit">Visit</a>
+    <a class="btn w" href="#events">Book an event</a>
   </div>
 </nav>
 
-<header class="hero band" id="top">
+<header class="hero band dark" id="top">
   <div class="wrap">
     <div class="top">
       <h1>Black Sheep Café</h1>
       <div>
-        <p class="lead">Specialty coffee made your way: hot or iced, with your flavour and a little flair. Drop in for a cup, bring the gang, or let us brew for your party.</p>
-        <div class="acts"><a class="btn p" href="#menu">See the menu</a><a class="btn g" href="#events">Order for an event</a></div>
+        <p class="lead mut">Coffee brewed by hand, one cup at a time: pour overs, cold brew and classic moka pots, with gourmet food to go with it. Evenings in Indore, 6 to 11 pm.</p>
+        <div class="acts"><a class="btn w" href="menu.html">See the menu</a><a class="btn g" href="#events">Order for an event</a></div>
       </div>
     </div>
   </div>
-  <svg class="scene" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A hillside of white sheep with one black sheep and a steaming cup of coffee">
+  <svg class="scene" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A hillside of white sheep at night, with one black sheep beside a steaming moka pot">
     <defs>
-      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2418"/><stop offset="1" stop-color="#7a4b33"/></linearGradient>
-      <linearGradient id="cup" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e2d6cd"/></linearGradient>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0b0b"/><stop offset="1" stop-color="#2b2b2b"/></linearGradient>
+      <linearGradient id="steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f4f4f4"/><stop offset=".45" stop-color="#c9c9c9"/><stop offset="1" stop-color="#8d8d8d"/></linearGradient>
     </defs>
     <rect width="1200" height="400" fill="url(#sky)"/>
-    <circle cx="960" cy="120" r="60" fill="#f3c98b" opacity=".9"/>
-    <path d="M0 250 C200 190 380 230 560 205 S900 170 1200 215 V400 H0Z" fill="#8a5a3f"/>
-    <path d="M0 300 C240 255 470 290 690 262 S1010 245 1200 280 V400 H0Z" fill="#a46c4b"/>
-    <path d="M0 350 C260 320 520 345 760 330 S1060 320 1200 340 V400 H0Z" fill="#c08560"/>
-    <g fill="#f2ebe4" opacity=".75"><use href="#sheep" transform="translate(120 222) scale(.45)"/><use href="#sheep" transform="translate(300 214) scale(.4)"/><use href="#sheep" transform="translate(760 196) scale(.42)"/><use href="#sheep" transform="translate(1080 206) scale(.4)"/></g>
-    <g fill="#fbf7f3"><use href="#sheep" transform="translate(70 290) scale(.7)"/><use href="#sheep" transform="translate(250 300) scale(.66)"/><use href="#sheep" transform="translate(860 286) scale(.68)"/><use href="#sheep" transform="translate(1060 296) scale(.7)"/></g>
-    <ellipse cx="560" cy="388" rx="150" ry="14" fill="#5b3a29" opacity=".5"/>
-    <g transform="translate(500 300) scale(1.45)" fill="#1b120d"><use href="#sheep"/><circle cx="18" cy="-12" r="6" fill="#4a362c" opacity=".7"/></g>
-    <ellipse cx="770" cy="390" rx="60" ry="9" fill="#5b3a29" opacity=".5"/>
-    <g transform="translate(720 300)">
-      <path d="M86 30 a22 22 0 1 1 0 46" fill="none" stroke="#e2d6cd" stroke-width="10"/>
-      <path d="M0 20 H96 L88 84 Q86 96 74 96 H22 Q10 96 8 84Z" fill="url(#cup)"/>
-      <ellipse cx="48" cy="20" rx="48" ry="9" fill="#5b3a29"/>
-      <ellipse cx="48" cy="19" rx="28" ry="4" fill="#c8956f"/>
-      <g fill="none" stroke="#fbf7f3" stroke-width="4" stroke-linecap="round" opacity=".8">
-        <path class="steam" d="M30 6 c-8 -12 8 -18 0 -32"/><path class="steam" d="M48 2 c-8 -12 8 -18 0 -34"/><path class="steam" d="M66 6 c-8 -12 8 -18 0 -32"/>
+    <circle cx="960" cy="110" r="56" fill="#ececec"/>
+    <circle cx="982" cy="96" r="56" fill="#141414"/>
+    <path d="M0 250 C200 190 380 230 560 205 S900 170 1200 215 V400 H0Z" fill="#3a3a3a"/>
+    <path d="M0 300 C240 255 470 290 690 262 S1010 245 1200 280 V400 H0Z" fill="#555"/>
+    <path d="M0 350 C260 320 520 345 760 330 S1060 320 1200 340 V400 H0Z" fill="#777"/>
+    <g fill="#bdbdbd"><use href="#sheep" transform="translate(120 222) scale(.45)"/><use href="#sheep" transform="translate(300 214) scale(.4)"/><use href="#sheep" transform="translate(760 196) scale(.42)"/><use href="#sheep" transform="translate(1080 206) scale(.4)"/></g>
+    <g fill="#fafafa"><use href="#sheep" transform="translate(70 290) scale(.7)"/><use href="#sheep" transform="translate(250 300) scale(.66)"/><use href="#sheep" transform="translate(880 286) scale(.68)"/><use href="#sheep" transform="translate(1070 296) scale(.7)"/></g>
+    <ellipse cx="560" cy="388" rx="150" ry="14" fill="#000" opacity=".45"/>
+    <g transform="translate(500 300) scale(1.45)" fill="#050505"><use href="#sheep"/></g>
+    <ellipse cx="760" cy="392" rx="66" ry="9" fill="#000" opacity=".45"/>
+    <g transform="translate(712 236)">
+      <path d="M78 80 Q118 84 112 120 L104 150" fill="none" stroke="#111" stroke-width="11" stroke-linecap="round"/>
+      <path d="M8 156 L18 92 H86 L96 156 Q96 160 92 160 H12 Q8 160 8 156Z" fill="url(#steel)"/>
+      <path d="M30 92 L40 78 H64 L74 92Z" fill="#9a9a9a"/>
+      <path d="M14 78 L24 24 H80 L90 78Z" fill="url(#steel)"/>
+      <path d="M14 26 L4 34 L18 34Z" fill="#c9c9c9"/>
+      <rect x="20" y="16" width="64" height="10" rx="3" fill="#dcdcdc"/>
+      <rect x="45" y="6" width="14" height="11" rx="4" fill="#111"/>
+      <path d="M28 40 V72 M40 40 V72 M64 40 V72 M76 40 V72" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>
+      <g fill="none" stroke="#f5f5f5" stroke-width="4" stroke-linecap="round" opacity=".8">
+        <path class="steam" d="M2 22 c-8 -12 8 -18 0 -32"/><path class="steam" d="M-12 26 c-8 -12 8 -18 0 -30"/><path class="steam" d="M14 14 c-8 -12 8 -18 0 -30"/>
       </g>
     </g>
   </svg>
@@ -164,64 +128,64 @@ footer .logo{color:#fff}
 
 <section class="facts" aria-label="Quick facts">
   <div class="wrap">
-    <div><b>Open today</b><span id="today">8 am – 10 pm</span></div>
-    <div><b>Call or WhatsApp</b><span>+91 98765 43210</span></div>
-    <div><b>Find us</b><span>Main Market Road</span></div>
-    <div><b>Pay by</b><span>UPI, card or cash</span></div>
+    <div><b>Today</b><span id="today">Open 6 – 11 pm</span></div>
+    <div><b>Hours</b><span>6 – 11 pm, Tuesday to Sunday</span></div>
+    <div><b>Find us</b><a href="https://maps.app.goo.gl/9CHVCikCzdc7BXQG6" target="_blank" rel="noopener">Indore · open in Maps</a></div>
+    <div><b>Instagram</b><a href="https://instagram.com/blacksheep_indore" target="_blank" rel="noopener">@blacksheep_indore</a></div>
   </div>
 </section>
 
-<section class="band" id="menu">
+<section class="band" id="craft">
   <div class="wrap">
-    <div class="head">
-      <h2>The menu</h2>
-      <p>Most drinks come hot or iced. Ask for a flavour shot (vanilla, hazelnut, caramel) or an extra espresso shot.</p>
+    <div class="head"><h2>What we do</h2><p>No push-button machines here. Every cup is weighed, ground and brewed by hand.</p></div>
+    <div class="craft">
+      <div class="cc"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28" fill="var(--ink)"/><path d="M18 18h20l-7 12v4h-6v-4z" fill="var(--bg)"/><rect x="20" y="36" width="16" height="8" rx="2" fill="var(--bg)"/></svg><h3>Manual brewing</h3><p>Pour over and slow-steeped cold brew, made to order so you taste the bean, not the machine.</p></div>
+      <div class="cc"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28" fill="var(--ink)"/><path d="M19 44l3-14h12l3 14zM20 28l3-12h10l3 12z" fill="var(--bg)"/><rect x="25" y="11" width="6" height="4" rx="1.5" fill="var(--bg)"/></svg><h3>Moka pots</h3><p>The classic stovetop brew: rich, strong and a little old-school. Watch it bubble up at your table.</p></div>
+      <div class="cc"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28" fill="var(--ink)"/><path d="M12 32h32a16 10 0 0 1-32 0z" fill="var(--bg)"/><path d="M27 14v14M21 18v10M33 18v10" stroke="var(--bg)" stroke-width="3" stroke-linecap="round"/></svg><h3>Gourmet food</h3><p>Plates made in-house to pair with your coffee, from light bites to proper dinners.</p></div>
     </div>
-    <div class="tabs" id="tabs" role="group" aria-label="Filter menu"></div>
-    <div class="menu" id="list"></div>
-    <p class="note">Menu and prices are examples taken from the POS mockups. Send the real list and they'll be updated.</p>
+    <div class="more"><a class="btn p" href="menu.html">See the full menu</a><span class="mut">Drinks and food, with prices.</span></div>
   </div>
 </section>
 
 <section class="band events" id="events">
   <div class="wrap ev">
     <div>
-      <h2>Coffee for your party, office or event</h2>
-      <p class="lead" style="margin-top:14px;color:var(--mut)">Birthdays, office meetings, kitty parties, small weddings. Tell us the date, how many guests and what you'd like. We'll confirm the menu and price on WhatsApp.</p>
+      <h2>Coffee and food for your event</h2>
+      <p class="mut" style="margin-top:14px;font-size:17px">Birthdays, office meetings, small parties. Tell us the date, how many guests and what you'd like, then send it to us on Instagram. We'll reply with the menu and price.</p>
       <ul>
-        <li><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="var(--esp2)"/><path d="M13 17h18l-2 13a3 3 0 0 1-3 3h-8a3 3 0 0 1-3-3z" fill="#fff"/><path d="M31 19a4 4 0 0 1 0 8" stroke="#fff" stroke-width="2.5" fill="none"/></svg><div><b>Bulk drinks</b><span>Coffee, chai, cold brew and lemonade by the cup or flask.</span></div></li>
-        <li><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="var(--blue)"/><rect x="12" y="14" width="20" height="18" rx="3" fill="#fff"/><path d="M12 19h20" stroke="var(--blue)" stroke-width="2.5"/><circle cx="18" cy="25" r="2" fill="var(--blue)"/><circle cx="26" cy="25" r="2" fill="var(--blue)"/></svg><div><b>Book ahead</b><span>Give us at least 2 days for orders above 20 cups.</span></div></li>
-        <li><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="var(--acc)"/><path d="M14 23l6 6 11-13" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Pickup or delivery</b><span>Collect from the café, or we bring it nearby.</span></div></li>
+        <li><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="var(--ink)"/><path d="M13 17h18l-2 13a3 3 0 0 1-3 3h-8a3 3 0 0 1-3-3z" fill="var(--bg)"/><path d="M31 19a4 4 0 0 1 0 8" stroke="var(--bg)" stroke-width="2.5" fill="none"/></svg><div><b>Bulk coffee</b><span>Cold brew, pour over and moka pot coffee for the whole group.</span></div></li>
+        <li><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="var(--ink)"/><rect x="12" y="14" width="20" height="18" rx="3" fill="var(--bg)"/><path d="M12 19h20" stroke="var(--ink)" stroke-width="2.5"/><circle cx="18" cy="25" r="2" fill="var(--ink)"/><circle cx="26" cy="25" r="2" fill="var(--ink)"/></svg><div><b>Book ahead</b><span>Give us at least 2 days so we can plan the beans and the food.</span></div></li>
+        <li><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="var(--ink)"/><path d="M14 23l6 6 11-13" stroke="var(--bg)" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>At the café or yours</b><span>Book a table for your group, or take your order away.</span></div></li>
       </ul>
     </div>
     <form id="evf" novalidate>
       <div class="f"><label for="ev-name">Your name</label><input id="ev-name" autocomplete="name" required></div>
-      <div class="f"><label for="ev-phone">Phone</label><input id="ev-phone" type="tel" inputmode="tel" autocomplete="tel" required></div>
-      <div class="f"><label for="ev-type">Occasion</label><select id="ev-type"><option>Birthday</option><option>Office meeting</option><option>Kitty party</option><option>Wedding / family function</option><option>Other</option></select></div>
+      <div class="f"><label for="ev-phone">Your phone</label><input id="ev-phone" type="tel" inputmode="tel" autocomplete="tel" required></div>
+      <div class="f"><label for="ev-type">Occasion</label><select id="ev-type"><option>Birthday</option><option>Office meeting</option><option>Get-together</option><option>Other</option></select></div>
       <div class="f"><label for="ev-date">Date</label><input id="ev-date" type="date" required></div>
-      <div class="f"><label for="ev-guests">Guests</label><input id="ev-guests" type="number" min="5" max="1000" inputmode="numeric" placeholder="25" required></div>
-      <div class="f"><label for="ev-how">Pickup or delivery</label><select id="ev-how"><option>Pickup from café</option><option>Delivery</option></select></div>
-      <div class="f w"><label for="ev-note">What would you like?</label><textarea id="ev-note" placeholder="e.g. 15 cappuccinos, 10 cold brews, delivery at 4 pm"></textarea></div>
+      <div class="f"><label for="ev-guests">Guests</label><input id="ev-guests" type="number" min="2" max="500" inputmode="numeric" placeholder="20" required></div>
+      <div class="f"><label for="ev-how">Where</label><select id="ev-how"><option>At the café</option><option>Takeaway</option></select></div>
+      <div class="f w"><label for="ev-note">What would you like?</label><textarea id="ev-note" placeholder="e.g. 10 cold brews, 2 moka pots, snacks for 20, around 8 pm"></textarea></div>
       <p class="err f w" id="ev-err" role="alert"></p>
-      <div class="f w"><button class="btn p" type="submit">Prepare WhatsApp message</button></div>
+      <div class="f w"><button class="btn p" type="submit">Prepare my message</button></div>
       <div class="out" id="out">
         <pre id="msg"></pre>
-        <div class="acts"><a class="btn p" id="wa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a><button class="btn g" type="button" id="copy">Copy message</button></div>
-        <p class="note" style="margin:0">Opens WhatsApp with the message ready. Nothing is sent until you press send there.</p>
+        <div class="acts"><a class="btn p" id="dm" href="https://ig.me/m/blacksheep_indore" target="_blank" rel="noopener">Copy and open Instagram</a><button class="btn g" type="button" id="copy">Copy only</button></div>
+        <p class="note" style="margin:0" id="hint">The message is copied for you. In the Instagram chat, paste it and press send.</p>
       </div>
     </form>
   </div>
 </section>
 
-<section class="band qr" id="table">
+<section class="band dark qr" id="table">
   <div class="wrap qrg">
     <svg viewBox="0 0 29 29" aria-hidden="true" shape-rendering="crispEdges" id="qrpic"></svg>
     <div>
       <span class="soon">Coming soon</span>
       <h2>Order from your table</h2>
-      <ol>
+      <ol class="mut">
         <li>Scan the QR code on your table.</li>
-        <li>Pick your drinks: hot or iced, flavour, extra shot.</li>
+        <li>Pick your coffee and food.</li>
         <li>Your order goes straight to the counter and we bring it over.</li>
       </ol>
     </div>
@@ -233,69 +197,32 @@ footer .logo{color:#fff}
     <div class="head"><h2>Come say hi</h2></div>
     <div class="g">
       <div class="box"><h3>Hours</h3><div class="hrs" id="hrs"></div></div>
-      <div class="box"><h3>Address</h3><p>Black Sheep Café<br>Shop 4, Main Market Road<br>Your City 000000</p><p style="margin-top:14px"><a class="btn g" href="https://maps.google.com/?q=Black+Sheep+Cafe" target="_blank" rel="noopener">Open in Maps</a></p></div>
-      <div class="box"><h3>Get in touch</h3><p>Phone and WhatsApp<br><b>+91 98765 43210</b></p><p style="margin-top:10px">Instagram <b>@blacksheepcafe</b></p><p style="margin-top:14px"><a class="btn g" href="https://wa.me/919876543210" target="_blank" rel="noopener">WhatsApp us</a></p></div>
+      <div class="box"><h3>Find us</h3><p>Black Sheep Café, Indore</p><p style="margin-top:14px"><a class="btn g" href="https://maps.app.goo.gl/9CHVCikCzdc7BXQG6" target="_blank" rel="noopener">Open in Google Maps</a></p></div>
+      <div class="box"><h3>Say hello</h3><p>Message us, see what's brewing and today's specials on Instagram.</p><p style="margin-top:14px"><a class="btn g" href="https://instagram.com/blacksheep_indore" target="_blank" rel="noopener">@blacksheep_indore</a></p></div>
     </div>
-    <p class="note">Address, hours, phone and Instagram handle are examples until you send the real ones.</p>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#fff"/><use href="#mark" fill="#1d130d"/></svg>Black Sheep</a>
-    <span>Be the odd one out. Great coffee, every day.</span>
+    <a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#fff"/><use href="#mark" fill="#0b0b0b"/></svg>Black Sheep</a>
+    <span>Open 6 – 11 pm · Closed Mondays · Indore</span>
     <span>© <span id="yr"></span> Black Sheep Café</span>
   </div>
 </footer>
 
 <script>
 {
-  const WA = "919876543210";
-  const CATS = {
-    espresso: { name: "Espresso", color: "#3b2418" },
-    milk: { name: "Milk coffee", color: "#8a5a3f" },
-    special: { name: "Specials", color: "#e2553a" },
-    brew: { name: "Brews", color: "#2f5d7c" },
-    tea: { name: "Tea", color: "#7a8b3a" },
-    noncoffee: { name: "Not coffee", color: "#c0607e" }
-  };
-  const MENU = [
-    { n: "Espresso", p: 120, c: "espresso", d: "A short, strong double shot.", t: ["Single or double"] },
-    { n: "Americano", p: 150, c: "espresso", d: "Espresso topped with hot water. Clean and bold.", t: ["Hot or iced", "Flavour"] },
-    { n: "Latte", p: 190, c: "milk", d: "Espresso with lots of silky steamed milk.", t: ["Hot or iced", "Flavour", "Flair"] },
-    { n: "Cappuccino", p: 180, c: "milk", d: "Equal parts espresso, milk and thick foam.", t: ["Hot or iced", "Flavour"] },
-    { n: "Flat White", p: 190, c: "milk", d: "Stronger than a latte, with a thin velvety layer.", t: ["Flavour"] },
-    { n: "Cortado", p: 170, c: "milk", d: "Espresso cut with a splash of warm milk.", t: [] },
-    { n: "Mocha", p: 210, c: "special", d: "Espresso, chocolate and steamed milk.", t: ["Hot or iced", "Flavour"] },
-    { n: "Spanish Latte", p: 220, c: "special", d: "Sweet and creamy, made with condensed milk.", t: ["Hot or iced", "House favourite"] },
-    { n: "Affogato", p: 200, c: "special", d: "A scoop of vanilla ice cream drowned in espresso.", t: ["Flavour"] },
-    { n: "Cold Brew", p: 200, c: "brew", d: "Steeped slowly for hours. Smooth, never bitter.", t: ["Flavour"] },
-    { n: "Pour Over", p: 180, c: "brew", d: "Hand-brewed, one cup at a time.", t: ["Hot or iced"] },
-    { n: "Masala Chai", p: 90, c: "tea", d: "Strong tea brewed with ginger, cardamom and spices.", t: ["Hot or iced"] },
-    { n: "Matcha Latte", p: 230, c: "tea", d: "Japanese green tea whisked with milk.", t: ["Hot or iced", "Flavour"] },
-    { n: "Hot Chocolate", p: 180, c: "noncoffee", d: "Rich, thick and comforting.", t: ["Hot or iced", "Flavour"] },
-    { n: "Lemonade", p: 120, c: "noncoffee", d: "Fresh lime, chilled and fizzy.", t: [] }
-  ];
-  const HOURS = [["Monday", "8 am – 10 pm"], ["Tuesday", "8 am – 10 pm"], ["Wednesday", "8 am – 10 pm"], ["Thursday", "8 am – 10 pm"], ["Friday", "8 am – 11 pm"], ["Saturday", "9 am – 11 pm"], ["Sunday", "9 am – 10 pm"]];
+  const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+  const OPEN = "6 – 11 pm";
   const $ = id => document.getElementById(id);
-  const esc = s => String(s).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
-
-  let cat = "all";
-  const tabs = [["all", "All drinks"], ...Object.entries(CATS).map(([k, v]) => [k, v.name])];
-  $("tabs").innerHTML = tabs.map(([k, v]) => `<button class="tab" type="button" data-c="${k}" aria-pressed="${k === cat}">${esc(v)}</button>`).join("");
-  const draw = () => {
-    $("list").innerHTML = MENU.filter(m => cat === "all" || m.c === cat).map(m => `
-      <div class="item"><h3><span class="dot" style="background:${CATS[m.c].color}"></span>${esc(m.n)}</h3><span class="pr">₹${m.p}</span>
-      <p>${esc(m.d)}</p>${m.t.length ? `<div class="tags">${m.t.map(x => `<span>${esc(x)}</span>`).join("")}</div>` : ""}</div>`).join("");
-    for (const b of document.querySelectorAll(".tab")) b.setAttribute("aria-pressed", String(b.dataset.c === cat));
-  };
-  $("tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (b) { cat = b.dataset.c; draw(); } });
-  draw();
-
   const now = new Date();
   const dayIdx = (now.getDay() + 6) % 7;
-  $("today").textContent = HOURS[dayIdx][1];
-  $("hrs").innerHTML = HOURS.map(([d, h], i) => `<span${i === dayIdx ? ' style="font-weight:700"' : ""}>${d}${i === dayIdx ? " (today)" : ""}</span><span>${h}</span>`).join("");
+  $("today").textContent = dayIdx === 0 ? "Closed on Mondays" : "Open " + OPEN;
+  $("hrs").innerHTML = DAYS.map((d, i) => {
+    const t = i === dayIdx ? ' style="font-weight:700"' : "";
+    return `<span${t}>${d}${i === dayIdx ? " (today)" : ""}</span><span class="${i === 0 ? "off" : ""}">${i === 0 ? "Closed" : OPEN}</span>`;
+  }).join("");
   $("yr").textContent = now.getFullYear();
   const pad = n => String(n).padStart(2, "0");
   const minD = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 2);
@@ -304,31 +231,33 @@ footer .logo{color:#fff}
   $("evf").addEventListener("submit", e => {
     e.preventDefault();
     const v = id => $(id).value.trim();
-    const miss = [["ev-name", "your name"], ["ev-phone", "a phone number"], ["ev-date", "the date"], ["ev-guests", "the number of guests"]].filter(([id]) => !v(id)).map(([, l]) => l);
+    const miss = [["ev-name", "your name"], ["ev-phone", "your phone"], ["ev-date", "the date"], ["ev-guests", "the number of guests"]].filter(([id]) => !v(id)).map(([, l]) => l);
     if (miss.length) { $("ev-err").textContent = "Please add " + miss.join(", ") + "."; $("out").classList.remove("on"); return; }
-    $("ev-err").textContent = "";
     const [y, m, d] = v("ev-date").split("-").map(Number);
-    const when = new Date(y, m - 1, d).toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
-    const msg = `Hi Black Sheep! I'd like to order for an event.\n\nName: ${v("ev-name")}\nPhone: ${v("ev-phone")}\nOccasion: ${v("ev-type")}\nDate: ${when}\nGuests: ${v("ev-guests")}\n${v("ev-how")}\n${v("ev-note") ? "\nOrder: " + v("ev-note") : ""}`;
-    $("msg").textContent = msg;
-    $("wa").href = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+    const dt = new Date(y, m - 1, d);
+    $("ev-err").textContent = dt.getDay() === 1 ? "Heads up: we're closed on Mondays. Pick another day, or mention it in the message." : "";
+    const when = dt.toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+    $("msg").textContent = `Hi Black Sheep! I'd like to book for an event.\n\nName: ${v("ev-name")}\nPhone: ${v("ev-phone")}\nOccasion: ${v("ev-type")}\nDate: ${when}\nGuests: ${v("ev-guests")}\nWhere: ${v("ev-how")}${v("ev-note") ? "\nOrder: " + v("ev-note") : ""}`;
     $("out").classList.add("on");
   });
+  const copy = async () => {
+    try { await navigator.clipboard.writeText($("msg").textContent); return true; } catch { return false; }
+  };
+  $("dm").addEventListener("click", () => { copy().then(ok => { if (!ok) $("hint").textContent = "Couldn't copy automatically. Select the message above, copy it, then paste it in Instagram."; }); });
   $("copy").addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText($("msg").textContent); $("copy").textContent = "Copied"; }
-    catch { $("copy").textContent = "Select the text above to copy"; }
-    setTimeout(() => { $("copy").textContent = "Copy message"; }, 2200);
+    $("copy").textContent = (await copy()) ? "Copied" : "Select the text above to copy";
+    setTimeout(() => { $("copy").textContent = "Copy only"; }, 2200);
   });
 
   // Decorative QR-style pattern (not a real code yet)
   let s = 7, cells = "";
   const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
-  const finder = (x, y) => `<rect x="${x}" y="${y}" width="7" height="7" fill="#1d130d"/><rect x="${x + 1}" y="${y + 1}" width="5" height="5" fill="#fff"/><rect x="${x + 2}" y="${y + 2}" width="3" height="3" fill="#1d130d"/>`;
+  const finder = (x, y) => `<rect x="${x}" y="${y}" width="7" height="7" fill="#0b0b0b"/><rect x="${x + 1}" y="${y + 1}" width="5" height="5" fill="#fff"/><rect x="${x + 2}" y="${y + 2}" width="3" height="3" fill="#0b0b0b"/>`;
   for (let y = 0; y < 29; y++) for (let x = 0; x < 29; x++) {
     const inF = (x < 8 && y < 8) || (x > 20 && y < 8) || (x < 8 && y > 20) || (x > 10 && x < 18 && y > 10 && y < 18);
     if (!inF && rnd() > .55) cells += `<rect x="${x}" y="${y}" width="1" height="1"/>`;
   }
-  $("qrpic").innerHTML = `<g fill="#2f5d7c">${cells}</g>${finder(0, 0)}${finder(22, 0)}${finder(0, 22)}<g transform="translate(10.5 11) scale(.27)"><use href="#mark" fill="#1d130d"/></g>`;
+  $("qrpic").innerHTML = `<g fill="#0b0b0b">${cells}</g>${finder(0, 0)}${finder(22, 0)}${finder(0, 22)}<g transform="translate(10.5 11) scale(.27)"><use href="#mark" fill="#0b0b0b"/></g>`;
 }
 </script>
 </body>
