@@ -1,0 +1,115 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Barista view mockup</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#e9e6e1;padding:28px;color:#111827}
+h1{font-size:26px;margin-bottom:4px}
+.sub{color:#555;margin-bottom:22px;font-size:15px}
+.row{display:flex;gap:28px;align-items:flex-start}
+.col{width:390px}
+.label{font-weight:900;font-size:17px;margin-bottom:10px}
+.label small{display:block;font-weight:500;color:#555;font-size:13px;margin-top:2px}
+.phone{width:390px;background:#f7f8fa;border-radius:34px;border:10px solid #111;overflow:hidden;height:800px;position:relative}
+.top{background:#111827;color:#fff;padding:14px 16px;font-weight:900;font-size:18px;display:flex;justify-content:space-between;align-items:center}
+.tabs{display:flex;gap:6px;padding:10px 12px 4px}
+.tab{padding:6px 12px;border-radius:999px;border:1.5px solid #d1d5db;font-weight:800;font-size:13px;background:#fff}
+.tab.on{background:#111827;color:#fff;border-color:#111827}
+.pad{padding:10px 12px}
+.card{background:#fff;border:2px solid #86efac;border-radius:18px;padding:12px 14px;margin-bottom:12px}
+.head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.num{font-size:26px;font-weight:900}
+.time{color:#6b7280;font-size:13px;font-weight:600}
+.drink{display:flex;align-items:center;gap:10px;padding:8px 6px;border-radius:12px;margin:0 -6px}
+.t{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:21px;flex-shrink:0}
+.hot{background:#ffedd5}.iced{background:#dbeafe}.none{background:#f3f4f6}
+.name{flex:1;font-size:19px;font-weight:800;line-height:1.15}
+.qty{color:#6b7280;font-weight:800;margin-right:2px}
+.b{min-width:34px;height:34px;border-radius:9px;color:#fff;font-weight:900;font-size:17px;display:flex;align-items:center;justify-content:center;padding:0 6px}
+.F{background:#7c3aed}.M{background:#7c4a2d}
+.done .name{color:#9ca3af;text-decoration:line-through}
+.done .t,.done .b{opacity:.35}
+.tick{width:26px;height:26px;border-radius:8px;border:2.5px solid #9ca3af;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;color:#fff}
+.done .tick{background:#16a34a;border-color:#16a34a}
+.food{margin-top:6px;padding:8px 10px;background:#fef9c3;border-radius:10px;font-size:14px;font-weight:700;color:#713f12}
+.foot{display:flex;align-items:center;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid #e5e7eb}
+.small{font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;border:1.5px solid #9ca3af;color:#374151}
+.newt{border:none;background:#dbeafe;color:#1e40af}
+.tot{margin-left:auto;font-weight:900;font-size:18px;color:#374151}
+.donebtn{background:#16a34a;color:#fff;font-weight:900;border-radius:12px;padding:10px 14px;font-size:16px}
+.donebtn.off{background:#d1d5db;color:#6b7280}
+.prog{font-size:12px;font-weight:800;color:#16a34a}
+.key{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;font-size:13px;font-weight:700;color:#374151}
+.key span{display:flex;align-items:center;gap:5px}
+.key .t,.key .b{width:26px;height:26px;min-width:26px;font-size:14px;border-radius:7px}
+.grp{margin-bottom:12px;background:#fff;border-radius:18px;border:1.5px solid #e5e7eb;overflow:hidden}
+.gh{display:flex;align-items:center;gap:10px;padding:10px 14px;color:#fff;font-weight:900;font-size:17px}
+.gh .c{margin-left:auto;background:rgba(255,255,255,.25);border-radius:999px;padding:1px 10px;font-size:14px}
+.gi{padding:4px 14px}
+.on92{font-size:12px;font-weight:900;color:#fff;background:#111827;border-radius:7px;padding:3px 7px}
+.note{margin-top:14px;font-size:14px;color:#333;line-height:1.45}
+.note b{color:#111}
+</style></head><body>
+<h1>Faster to read: Barista view</h1>
+<p class="sub">Same order #92 as now. Left: the Orders card redone (recommended). Right: optional "To make" board.</p>
+<div class="row">
+
+<div class="col">
+<div class="label">A. Orders card, redone <small>Symbols for hot/iced, one-letter brew box, food apart, tick as you make</small></div>
+<div class="phone">
+ <div class="top"><span>Orders</span><span style="font-size:14px;opacity:.8">2 preparing</span></div>
+ <div class="tabs"><span class="tab on">Preparing 2</span><span class="tab">Done</span><span class="tab">To make</span></div>
+ <div class="pad">
+  <div class="card">
+   <div class="head"><span class="num">#92</span><span class="time">9:08 pm · 3 min ago</span></div>
+   <div class="drink done"><span class="tick">✓</span><span class="t iced">❄️</span><span class="name">Americano</span><span class="b F">F</span></div>
+   <div class="drink"><span class="tick"></span><span class="t iced">❄️</span><span class="name">Americano</span><span class="b M">M</span></div>
+   <div class="drink"><span class="tick"></span><span class="t hot">🔥</span><span class="name">Vietnamese</span><span class="b M">M</span></div>
+   <div class="food">🍪 Food: 5× Dutch Choc Cookies · 1× Feta &amp; Cherry toast</div>
+   <div class="foot"><span class="prog">1 of 3 made</span><span class="small">UPI</span><span class="small newt">New</span><span class="tot">₹1050</span></div>
+   <div style="display:flex;gap:8px;margin-top:10px"><span class="donebtn off" style="flex:1;text-align:center">✓ Done (2 left)</span><span class="small" style="display:flex;align-items:center;padding:0 12px;border-radius:12px">🧾</span></div>
+  </div>
+  <div class="card">
+   <div class="head"><span class="num">#93</span><span class="time">9:12 pm · just now</span></div>
+   <div class="drink"><span class="tick"></span><span class="t hot">🔥</span><span class="name"><span class="qty">2×</span>Latte</span><span class="b M">M</span></div>
+   <div class="drink"><span class="tick"></span><span class="t iced">❄️</span><span class="name">Cold Coffee</span><span class="b none" style="background:#e5e7eb;color:#6b7280">–</span></div>
+   <div class="foot"><span class="small">Cash</span><span class="tot">₹340</span></div>
+  </div>
+  <div class="key">
+   <span><span class="t hot">🔥</span>Hot</span><span><span class="t iced">❄️</span>Iced</span>
+   <span><span class="b F">F</span>Flair 58</span><span><span class="b M">M</span>Moka Pot</span>
+  </div>
+ </div>
+</div>
+<p class="note"><b>How to read it:</b> the symbol on the left is hot or iced, the box on the right is the brew. Prices are smaller and at the bottom. Tap a drink to tick it; Done turns green when all are ticked.</p>
+</div>
+
+<div class="col">
+<div class="label">B. "To make" board (optional, for busy events) <small>All pending drinks from every order, grouped by brew</small></div>
+<div class="phone">
+ <div class="top"><span>Orders</span><span style="font-size:14px;opacity:.8">5 drinks to make</span></div>
+ <div class="tabs"><span class="tab">Preparing 2</span><span class="tab">Done</span><span class="tab on">To make 5</span></div>
+ <div class="pad">
+  <div class="grp">
+   <div class="gh M"><span class="b M" style="background:rgba(255,255,255,.2)">M</span>Moka Pot<span class="c">4</span></div>
+   <div class="gi">
+    <div class="drink"><span class="tick"></span><span class="t iced">❄️</span><span class="name">Americano</span><span class="on92">#92</span></div>
+    <div class="drink"><span class="tick"></span><span class="t hot">🔥</span><span class="name">Vietnamese</span><span class="on92">#92</span></div>
+    <div class="drink"><span class="tick"></span><span class="t hot">🔥</span><span class="name"><span class="qty">2×</span>Latte</span><span class="on92">#93</span></div>
+   </div>
+  </div>
+  <div class="grp">
+   <div class="gh F"><span class="b F" style="background:rgba(255,255,255,.2)">F</span>Flair 58<span class="c">0</span></div>
+   <div class="gi"><div class="drink done"><span class="tick">✓</span><span class="t iced">❄️</span><span class="name">Americano</span><span class="on92">#92</span></div></div>
+  </div>
+  <div class="grp">
+   <div class="gh" style="background:#4b5563"><span class="b" style="background:rgba(255,255,255,.2)">–</span>No brew<span class="c">1</span></div>
+   <div class="gi"><div class="drink"><span class="tick"></span><span class="t iced">❄️</span><span class="name">Cold Coffee</span><span class="on92">#93</span></div></div>
+  </div>
+  <div class="food" style="margin-top:2px">🍪 Food to hand out: #92 5× cookies, 1× Feta toast</div>
+ </div>
+</div>
+<p class="note"><b>Use:</b> make every Moka Pot drink in one go, tick them here. Ticks show on the order cards too, and an order's Done lights up when all its drinks are made.</p>
+</div>
+
+</div>
+</body></html>
