@@ -27,6 +27,8 @@ h1{font-size:26px;margin-bottom:4px}
 .b{min-width:40px;height:40px;border-radius:11px;color:#fff;font-weight:900;font-size:17px;display:flex;align-items:center;justify-content:center;padding:0 4px}
 .pot{display:flex;flex-direction:column;align-items:center;gap:2px}.pot i{font-style:normal;font-size:10px;font-weight:800;color:#6b7280}
 .hw{color:#ea580c}.iw{color:#0284c7}
+.bm,.bf{font-weight:800;font-size:17px;white-space:nowrap}.bm{color:#7c4a2d}.bf{color:#7c3aed}
+.done .bm,.done .bf{opacity:.4}
 .F{background:#7c3aed}.M{background:#7c4a2d}
 .done .name{color:#9ca3af;text-decoration:line-through}
 .done .t,.done .b,.done .iw,.done .hw{opacity:.4}
@@ -56,29 +58,29 @@ h1{font-size:26px;margin-bottom:4px}
 <div class="row">
 
 <div class="col">
-<div class="label">A. Orders card, redone <small>Reads as "Iced Americano", brew shown as a pot picture, food apart, tick as you make</small></div>
+<div class="label">A. Orders card, redone <small>Reads as "Iced Americano (Moka pot)", food apart, tick as you make</small></div>
 <div class="phone">
  <div class="top"><span>Orders</span><span style="font-size:14px;opacity:.8">2 preparing</span></div>
  <div class="tabs"><span class="tab on">Preparing 2</span><span class="tab">Done</span><span class="tab">To make</span></div>
  <div class="pad">
   <div class="card">
    <div class="head"><span class="num">#92</span><span class="time">9:08 pm · 3 min ago</span></div>
-   <div class="drink done"><span class="tick">✓</span><span class="name"><span class="iw">Iced</span> Americano</span><span class="pot"><span class="b F"><svg viewBox="0 0 32 32" width="26" height="26" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M7 28h18"/><path d="M10 28V10"/><path d="M10 10h9"/><path d="M15 10v6"/><rect x="12" y="16" width="6" height="5" rx="1"/><path d="M19 10l9-6"/><path d="M13 24h4v4h-4z"/></svg></span><i>Flair 58</i></span></div>
-   <div class="drink"><span class="tick"></span><span class="name"><span class="iw">Iced</span> Americano</span><span class="pot"><span class="b M"><svg viewBox="0 0 32 32" width="26" height="26" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M10 4h10l-1 3H11z"/><path d="M11 7l-1.5 8h13L21 7"/><path d="M9.5 15h13"/><path d="M9.5 15L8 28h16l-1.5-13"/><path d="M20 9l4.5-2.5"/><path d="M22 18h3.5v6H23"/></svg></span><i>Moka pot</i></span></div>
-   <div class="drink"><span class="tick"></span><span class="name"><span class="hw">Hot</span> Vietnamese</span><span class="pot"><span class="b M"><svg viewBox="0 0 32 32" width="26" height="26" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M10 4h10l-1 3H11z"/><path d="M11 7l-1.5 8h13L21 7"/><path d="M9.5 15h13"/><path d="M9.5 15L8 28h16l-1.5-13"/><path d="M20 9l4.5-2.5"/><path d="M22 18h3.5v6H23"/></svg></span><i>Moka pot</i></span></div>
+   <div class="drink done"><span class="tick">✓</span><span class="name"><span class="iw">Iced</span> Americano <span class="bf">(Flair)</span></span></div>
+   <div class="drink"><span class="tick"></span><span class="name"><span class="iw">Iced</span> Americano <span class="bm">(Moka pot)</span></span></div>
+   <div class="drink"><span class="tick"></span><span class="name"><span class="hw">Hot</span> Vietnamese <span class="bm">(Moka pot)</span></span></div>
    <div class="food">🍪 Food: 5× Dutch Choc Cookies · 1× Feta &amp; Cherry toast</div>
    <div class="foot"><span class="prog">1 of 3 made</span><span class="small">UPI</span><span class="small newt">New</span><span class="tot">₹1050</span></div>
    <div style="display:flex;gap:8px;margin-top:10px"><span class="donebtn off" style="flex:1;text-align:center">✓ Done (2 left)</span><span class="small" style="display:flex;align-items:center;padding:0 12px;border-radius:12px">🧾</span></div>
   </div>
   <div class="card">
    <div class="head"><span class="num">#93</span><span class="time">9:12 pm · just now</span></div>
-   <div class="drink"><span class="tick"></span><span class="name"><span class="qty">2×</span><span class="hw">Hot</span> Latte</span><span class="pot"><span class="b M"><svg viewBox="0 0 32 32" width="26" height="26" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M10 4h10l-1 3H11z"/><path d="M11 7l-1.5 8h13L21 7"/><path d="M9.5 15h13"/><path d="M9.5 15L8 28h16l-1.5-13"/><path d="M20 9l4.5-2.5"/><path d="M22 18h3.5v6H23"/></svg></span><i>Moka pot</i></span></div>
+   <div class="drink"><span class="tick"></span><span class="name"><span class="qty">2×</span><span class="hw">Hot</span> Latte <span class="bm">(Moka pot)</span></span></div>
    <div class="drink"><span class="tick"></span><span class="name"><span class="iw">Iced</span> Cold Coffee</span></div>
    <div class="foot"><span class="small">Cash</span><span class="tot">₹340</span></div>
   </div>
  </div>
 </div>
-<p class="note"><b>How to read it:</b> the drink reads like you say it ("Iced Americano", "Hot Latte"), and the pot picture on the right is the brew. Prices are smaller and at the bottom. Tap a drink to tick it; Done turns green when all are ticked.</p>
+<p class="note"><b>How to read it:</b> the drink reads like you say it ("Iced Americano", "Hot Latte"), with the brew in brackets after it. Prices are smaller and at the bottom. Tap a drink to tick it; Done turns green when all are ticked.</p>
 </div>
 
 <div class="col">
@@ -88,19 +90,19 @@ h1{font-size:26px;margin-bottom:4px}
  <div class="tabs"><span class="tab">Preparing 2</span><span class="tab">Done</span><span class="tab on">To make 5</span></div>
  <div class="pad">
   <div class="grp">
-   <div class="gh M"><span class="b M" style="background:rgba(255,255,255,.2)"><svg viewBox="0 0 32 32" width="26" height="26" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M10 4h10l-1 3H11z"/><path d="M11 7l-1.5 8h13L21 7"/><path d="M9.5 15h13"/><path d="M9.5 15L8 28h16l-1.5-13"/><path d="M20 9l4.5-2.5"/><path d="M22 18h3.5v6H23"/></svg></span>Moka Pot<span class="c">4</span></div>
+   <div class="gh M">Moka Pot<span class="c">4</span></div>
    <div class="gi">
-    <div class="drink"><span class="tick"></span><span class="name"><span class="iw">Iced</span> Americano</span><span class="on92">#92</span></div>
-    <div class="drink"><span class="tick"></span><span class="name"><span class="hw">Hot</span> Vietnamese</span><span class="on92">#92</span></div>
-    <div class="drink"><span class="tick"></span><span class="name"><span class="qty">2×</span><span class="hw">Hot</span> Latte</span><span class="on92">#93</span></div>
+    <div class="drink"><span class="tick"></span><span class="name"><span class="iw">Iced</span> Americano <span class="bm">(Moka pot)</span></span><span class="on92">#92</span></div>
+    <div class="drink"><span class="tick"></span><span class="name"><span class="hw">Hot</span> Vietnamese <span class="bm">(Moka pot)</span></span><span class="on92">#92</span></div>
+    <div class="drink"><span class="tick"></span><span class="name"><span class="qty">2×</span><span class="hw">Hot</span> Latte <span class="bm">(Moka pot)</span></span><span class="on92">#93</span></div>
    </div>
   </div>
   <div class="grp">
-   <div class="gh F"><span class="b F" style="background:rgba(255,255,255,.2)"><svg viewBox="0 0 32 32" width="26" height="26" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M7 28h18"/><path d="M10 28V10"/><path d="M10 10h9"/><path d="M15 10v6"/><rect x="12" y="16" width="6" height="5" rx="1"/><path d="M19 10l9-6"/><path d="M13 24h4v4h-4z"/></svg></span>Flair 58<span class="c">0</span></div>
-   <div class="gi"><div class="drink done"><span class="tick">✓</span><span class="name"><span class="iw">Iced</span> Americano</span><span class="on92">#92</span></div></div>
+   <div class="gh F">Flair 58<span class="c">0</span></div>
+   <div class="gi"><div class="drink done"><span class="tick">✓</span><span class="name"><span class="iw">Iced</span> Americano <span class="bf">(Flair)</span></span><span class="on92">#92</span></div></div>
   </div>
   <div class="grp">
-   <div class="gh" style="background:#4b5563"><span class="b" style="background:rgba(255,255,255,.2)">–</span>No brew<span class="c">1</span></div>
+   <div class="gh" style="background:#4b5563">No brew<span class="c">1</span></div>
    <div class="gi"><div class="drink"><span class="tick"></span><span class="name"><span class="iw">Iced</span> Cold Coffee</span><span class="on92">#93</span></div></div>
   </div>
   <div class="food" style="margin-top:2px">🍪 Food to hand out: #92 5× cookies, 1× Feta toast</div>
