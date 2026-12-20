@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day Check</title>
+<style>
+:root{--ink:#111827;--muted:#4b5563;--line:#e5e7eb;--soft:#f3f4f6}
+*{box-sizing:border-box}body{margin:0;background:#e5e7eb;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1{font-size:20px;margin:20px 20px 4px}.lead{margin:0 20px 14px;color:#374151;font-size:14px;max-width:1240px;line-height:1.5}
+.row{display:flex;flex-wrap:wrap;gap:22px;padding:0 20px 26px;align-items:flex-start}
+.phone{width:375px;height:760px;background:#f9fafb;border-radius:28px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.18);position:relative}
+.label{font-weight:800;font-size:15px;margin-bottom:8px}.cap{width:375px;font-size:13px;color:#374151;margin-top:8px;line-height:1.45}.cap b{color:var(--ink)}
+.top{background:#111827;color:#fff;padding:14px 16px;font-weight:800;letter-spacing:2px;font-size:13px}
+.strip{background:#fff;border-bottom:1px solid var(--line);padding:8px 12px;display:flex;gap:6px;overflow:hidden;align-items:center}
+.strip small{font-size:11px;color:#6b7280;font-weight:800;margin-right:2px}
+.pill{border:1.5px solid #d1d5db;border-radius:999px;padding:4px 9px;font-size:12px;font-weight:800;white-space:nowrap}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px}
+.tile{height:86px;border-radius:14px;background:#5b3a29;color:#fff;font-weight:800;padding:9px;font-size:14px}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:22px 22px 0 0;padding:16px}
+.btn{border-radius:12px;padding:13px;text-align:center;font-weight:900;font-size:15px}
+.dark{background:#111827;color:#fff}.out{border:2px solid #111827}.ghost{border:2px solid #e5e7eb;color:#374151}
+.warn{background:#fef3c7;border:2px solid #f59e0b;border-radius:14px;padding:12px;margin-bottom:10px}
+.line{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--soft);font-size:15px}
+.chk{width:24px;height:24px;border-radius:7px;border:2px solid #9ca3af;display:inline-grid;place-items:center;margin-right:9px;font-size:14px;font-weight:900}
+.chk.on{background:#16a34a;border-color:#16a34a;color:#fff}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;margin:10px 12px}
+.big{font-size:26px;font-weight:900}
+.tag{border-radius:999px;padding:2px 8px;font-size:11.5px;font-weight:800}
+.page{padding:12px}
+.sec{font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin:12px 0 5px}
+
+.chip{border:1.5px solid #d1d5db;border-radius:999px;padding:5px 10px;font-size:13px;font-weight:800;white-space:nowrap;background:#fff}
+.chip.on{background:#111827;color:#fff;border-color:#111827}
+.ord{display:grid;grid-template-columns:30px 1fr auto;gap:8px;align-items:center;padding:9px 2px;border-bottom:1px solid #f3f4f6}
+.ord .m{font-size:12.5px;color:#4b5563}
+.ord .amt{text-align:right;font-weight:900;font-size:15px}
+.ord .amt small{display:block;font-weight:800;font-size:11px}
+.u{color:#1d4ed8}.c{color:#15803d}.r{color:#b91c1c}
+.ico{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:13px}
+.sum{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+.sum div{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:8px 10px;font-size:12px;color:#4b5563;font-weight:700}
+.sum b{display:block;font-size:17px;color:#111827}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.seg .btn{padding:10px 2px;font-size:13.5px}
+.qty{display:flex;align-items:center;gap:8px}.qty span{width:30px;height:30px;border:2px solid #e5e7eb;border-radius:8px;display:grid;place-items:center;font-weight:900}
+</style></head><body>
+<h1>Day check: all of today's orders in one place</h1>
+<p class="lead">Day check becomes the end-of-day screen. Every order of the day is listed, any order can be fixed right there, UPI orders are ticked against GPay, and anything left unticked is counted as <b>not received</b> when you press <b>OK, close the day</b>.</p>
+<div class="row">
+
+<div><div class="label">1 · Every order of the day</div>
+<div class="phone"><div class="page" style="padding-top:12px">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:20px;font-weight:900">Day check</span><span style="font-weight:800;color:#4b5563">Sat 19 Dec</span></div>
+<div class="sum">
+<div>Sales<b>₹8,160</b></div>
+<div>Orders<b>24</b></div>
+<div class="u">UPI ticked<b style="color:#1d4ed8">12 of 14</b></div>
+<div class="r">Not received yet<b style="color:#b91c1c">₹580 · 3</b></div>
+</div>
+<div style="display:flex;gap:6px;margin:6px 0 4px;overflow:hidden"><span class="chip on">All 24</span><span class="chip">UPI 14</span><span class="chip">Cash 9</span><span class="chip" style="color:#b91c1c">Not paid 1</span></div>
+<div class="ord"><span class="chk"></span><div><b>#34</b> · 6:42 pm · Rahul<div class="m">1× Latte · 1× Mocha</div></div><div class="amt">₹340<small class="u">UPI</small></div></div>
+<div class="ord"><span class="ico" style="background:#dcfce7">💵</span><div><b>#33</b> · 6:30 pm<div class="m">2× Cappuccino · paid ₹500, change ₹140 by UPI</div></div><div class="amt">₹360<small class="c">CASH</small></div></div>
+<div class="ord"><span class="chk on">✓</span><div><b>#32</b> · 6:12 pm<div class="m">1× Iced Mocha</div></div><div class="amt">₹170<small class="u">UPI</small></div></div>
+<div class="ord" style="background:#fef2f2"><span class="ico" style="background:#fee2e2">!</span><div><b>#31</b> · 5:58 pm · Table 2<div class="m">1× Cold Brew</div></div><div class="amt">₹200<small class="r">NOT PAID</small></div></div>
+<div class="ord"><span class="chk"></span><div><b>#30</b> · 5:40 pm<div class="m">1× Espresso</div></div><div class="amt">₹40<small class="u">UPI</small></div></div>
+<div class="ord"><span class="chk on">✓</span><div><b>#29</b> · 5:31 pm<div class="m">2× Latte · split</div></div><div class="amt">₹240<small class="u">UPI 120 + CASH 120</small></div></div>
+<div class="ord"><span class="ico" style="background:#dcfce7">💵</span><div><b>#28</b> · 5:10 pm<div class="m">1× Masala Chai</div></div><div class="amt">₹90<small class="c">CASH</small></div></div>
+<div style="text-align:center;font-size:12.5px;color:#6b7280;margin-top:6px">⋯ 17 more</div>
+<div class="btn dark" style="position:absolute;left:12px;right:12px;bottom:12px">OK, close the day</div>
+</div></div>
+<div class="cap">All orders of the day, newest first. <b>UPI orders have a tick box</b>: tick each one as you find it in GPay (1 tap). Cash orders show 💵, unpaid orders are red. <b>Tap any order</b> to fix it. Chips filter by UPI, Cash or Not paid.</div></div>
+
+<div><div class="label">2 · Tap an order to fix it here</div>
+<div class="phone"><div class="top">DAY CHECK</div><div class="dim"></div>
+<div class="sheet" style="top:56px">
+<div style="display:flex;justify-content:space-between;font-weight:900;font-size:18px"><span>Edit #34 · 6:42 pm</span><span style="color:#6b7280">✕</span></div>
+<div class="sec">Items</div>
+<div class="line"><span>Latte <span style="color:#6b7280;font-size:13px">Hot · Moka Pot</span></span><span class="qty"><span>−</span><b>1</b><span>+</span></span></div>
+<div class="line"><span>Mocha <span style="color:#6b7280;font-size:13px">Hot</span></span><span class="qty"><span>−</span><b>1</b><span>+</span></span></div>
+<div style="font-size:14px;font-weight:800;color:#1d4ed8;padding:8px 0">+ Add item</div>
+<div style="display:flex;justify-content:space-between;font-weight:900;font-size:18px;margin:4px 0 6px"><span>Total</span><span>₹340</span></div>
+<div class="sec">Paid by</div>
+<div class="seg"><div class="btn dark">UPI</div><div class="btn ghost">Cash</div><div class="btn ghost">Split</div><div class="btn ghost" style="color:#b91c1c">Not paid</div></div>
+<div class="sec">Who (optional)</div>
+<div style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip on">Rahul</span><span class="chip">Table 2</span><span class="chip">Staff</span><span class="chip">+ Name</span></div>
+<div style="font-size:13px;color:#4b5563;margin-top:12px;background:#f9fafb;border-radius:10px;padding:8px">Changes are kept in the order's history (who changed what, when).</div>
+<div style="display:grid;grid-template-columns:1fr 2fr;gap:8px;position:absolute;left:16px;right:16px;bottom:16px"><div class="btn ghost" style="color:#b91c1c">Delete</div><div class="btn" style="background:#16a34a;color:#fff">Save</div></div>
+</div></div>
+<div class="cap">The same edit you'd get in Orders, but without leaving Day check: <b>change items, quantity, how it was paid</b>, or mark it <b>Not paid</b>. Picking <b>Cash</b> shows the "cash given / change by UPI" step. The list and totals update straight away.</div></div>
+
+<div><div class="label">3 · OK: check before closing</div>
+<div class="phone"><div class="top">DAY CHECK</div><div class="dim"></div>
+<div class="sheet" style="top:56px">
+<div style="font-weight:900;font-size:19px">Close Sat 19 Dec?</div>
+<div style="background:#fef3c7;border:2px solid #f59e0b;border-radius:14px;padding:10px;margin:10px 0">
+<b>2 UPI orders not ticked · ₹380</b>
+<div style="font-size:13px;margin-top:2px">They'll be counted as <b>not received</b>. Tick one if you find it now.</div>
+<div class="line" style="font-size:14px"><span><span class="chk"></span>#34 · 6:42 pm · Rahul</span><b>₹340</b></div>
+<div class="line" style="font-size:14px;border:0"><span><span class="chk"></span>#30 · 5:40 pm</span><b>₹40</b></div>
+</div>
+<div class="line" style="font-size:14px"><span>Marked not paid</span><b class="r">₹200 · 1</b></div>
+<div class="sec">Cash count</div>
+<div class="line" style="font-size:14px"><span>Expected in drawer</span><b>₹4,340</b></div>
+<div class="line" style="font-size:14px"><span>You counted</span><span style="border:1.5px solid #d1d5db;border-radius:8px;padding:4px 10px;font-weight:900">₹4,340</span></div>
+<div class="line" style="font-size:14px;border:0"><span>Difference</span><b class="c">₹0 ✓</b></div>
+<div style="background:#f3f4f6;border-radius:12px;padding:10px;margin-top:8px;font-size:14px">
+<div style="display:flex;justify-content:space-between"><span>Sales</span><b>₹8,160</b></div>
+<div style="display:flex;justify-content:space-between"><span>Received</span><b class="c">₹7,580</b></div>
+<div style="display:flex;justify-content:space-between"><span>Not received</span><b class="r">₹580</b></div>
+</div>
+<div class="btn dark" style="position:absolute;left:16px;right:16px;bottom:16px">OK, close the day</div>
+</div></div>
+<div class="cap">Pressing <b>OK, close the day</b> first shows what's still open: <b>unticked UPI orders</b> (you can still tick them here), orders marked not paid, and the <b>cash count</b>. Everything left over adds up to <b>Not received</b>. Press OK again to close.</div></div>
+
+<div><div class="label">4 · Day closed</div>
+<div class="phone"><div class="page" style="padding-top:12px">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:20px;font-weight:900">Day check</span><span style="font-weight:800;color:#4b5563">Sat 19 Dec</span></div>
+<div style="background:#f0fdf4;border:2px solid #86efac;border-radius:16px;padding:14px;margin:10px 0;text-align:center">
+<div style="font-size:30px">✓</div><b style="font-size:18px">Day closed</b>
+<div style="font-size:13px;color:#4b5563">by Manna · 11:05 pm</div></div>
+<div class="line"><span>Sales</span><b>₹8,160</b></div>
+<div class="line"><span>Cash in drawer</span><b>₹4,340</b></div>
+<div class="line"><span>UPI received (net)</span><b>₹3,240</b></div>
+<div class="line"><span class="r"><b>Not received</b></span><b class="r">₹580 · 3</b></div>
+<div class="sec">Not received, still to collect</div>
+<div class="ord"><span class="ico" style="background:#fee2e2">?</span><div><b>#34</b> · Rahul<div class="m">UPI not found</div></div><div class="amt">₹340</div></div>
+<div class="ord"><span class="ico" style="background:#fee2e2">!</span><div><b>#31</b> · Table 2<div class="m">Not paid</div></div><div class="amt">₹200</div></div>
+<div class="ord"><span class="ico" style="background:#fee2e2">?</span><div><b>#30</b><div class="m">UPI not found</div></div><div class="amt">₹40</div></div>
+<div style="font-size:13px;color:#4b5563;margin-top:10px;line-height:1.45">These move to tomorrow's Day check under <b>From earlier days</b>. Tick or edit them there if the money turns up.</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;position:absolute;left:12px;right:12px;bottom:12px"><div class="btn ghost">Reopen day</div><div class="btn out">Share summary</div></div>
+</div></div>
+<div class="cap">After closing, the day is <b>locked</b> so numbers can't change by accident (an admin can <b>Reopen</b>). <b>Not received</b> orders are split into <b>"UPI not found"</b> (?) and <b>"Not paid"</b> (!). They carry into the next day's check until the money is found or written off.</div></div>
+
+</div>
+</body></html>

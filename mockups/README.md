@@ -29,3 +29,6 @@
 
 ## Unpaid orders & change by UPI
 - `unpaid-and-change.html` / `unpaid-and-change.png`: "Not paid yet" at finish, Unpaid tab in Orders, cash change sent by UPI, Day check with outgoing UPI, and how payments are stored as money-in/money-out lines.
+
+## Day check (end of day)
+- `day-check.html` / `day-check.png`: all of the day's orders with UPI tick boxes, edit any order in place, unticked UPI counted as not received, "OK, close the day" with cash count, closed-day summary carrying unpaid orders forward.
