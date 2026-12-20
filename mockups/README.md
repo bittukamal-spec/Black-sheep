@@ -32,3 +32,8 @@
 
 ## Day check (end of day)
 - `day-check.html` / `day-check.png`: all of the day's orders with UPI tick boxes, edit any order in place, unticked UPI counted as not received, "OK, close the day" with cash count, closed-day summary carrying unpaid orders forward.
+
+## Live Day check
+- `live-day-check/`: screenshots of the real Day check (chatbot branch `claude/day-check-close`) with test orders:
+  1. top: totals, double-entry warning, From earlier days · 2. every order with UPI ticks · 3. edit an order (Not paid option)
+  4. after marking #39 paid in cash · 5. OK, close the day sheet · 6. ticking a UPI there · 7. day closed · 8. earlier-day UPI found
