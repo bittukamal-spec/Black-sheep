@@ -26,3 +26,6 @@
 
 ## Admin hub
 - `admin-hub.html` / `admin-hub.png`: 3-tab bottom bar, Admin home tiles, swipeable tabs per area, where everything moved.
+
+## Unpaid orders & change by UPI
+- `unpaid-and-change.html` / `unpaid-and-change.png`: "Not paid yet" at finish, Unpaid tab in Orders, cash change sent by UPI, Day check with outgoing UPI, and how payments are stored as money-in/money-out lines.

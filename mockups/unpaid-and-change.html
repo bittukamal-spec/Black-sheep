@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unpaid And Change</title>
+<style>
+:root{--ink:#111827;--muted:#4b5563;--line:#e5e7eb;--soft:#f3f4f6}
+*{box-sizing:border-box}body{margin:0;background:#e5e7eb;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1{font-size:20px;margin:20px 20px 4px}.lead{margin:0 20px 14px;color:#374151;font-size:14px;max-width:1240px;line-height:1.5}
+.row{display:flex;flex-wrap:wrap;gap:22px;padding:0 20px 26px;align-items:flex-start}
+.phone{width:375px;height:760px;background:#f9fafb;border-radius:28px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.18);position:relative}
+.label{font-weight:800;font-size:15px;margin-bottom:8px}.cap{width:375px;font-size:13px;color:#374151;margin-top:8px;line-height:1.45}.cap b{color:var(--ink)}
+.top{background:#111827;color:#fff;padding:14px 16px;font-weight:800;letter-spacing:2px;font-size:13px}
+.strip{background:#fff;border-bottom:1px solid var(--line);padding:8px 12px;display:flex;gap:6px;overflow:hidden;align-items:center}
+.strip small{font-size:11px;color:#6b7280;font-weight:800;margin-right:2px}
+.pill{border:1.5px solid #d1d5db;border-radius:999px;padding:4px 9px;font-size:12px;font-weight:800;white-space:nowrap}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px}
+.tile{height:86px;border-radius:14px;background:#5b3a29;color:#fff;font-weight:800;padding:9px;font-size:14px}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:22px 22px 0 0;padding:16px}
+.btn{border-radius:12px;padding:13px;text-align:center;font-weight:900;font-size:15px}
+.dark{background:#111827;color:#fff}.out{border:2px solid #111827}.ghost{border:2px solid #e5e7eb;color:#374151}
+.warn{background:#fef3c7;border:2px solid #f59e0b;border-radius:14px;padding:12px;margin-bottom:10px}
+.line{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--soft);font-size:15px}
+.chk{width:24px;height:24px;border-radius:7px;border:2px solid #9ca3af;display:inline-grid;place-items:center;margin-right:9px;font-size:14px;font-weight:900}
+.chk.on{background:#16a34a;border-color:#16a34a;color:#fff}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;margin:10px 12px}
+.big{font-size:26px;font-weight:900}
+.tag{border-radius:999px;padding:2px 8px;font-size:11.5px;font-weight:800}
+.page{padding:12px}
+.sec{font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin:12px 0 5px}
+</style></head><body>
+<h1>Unpaid orders &amp; change by UPI</h1>
+<p class="lead">Two gaps in billing: an order where the money never came (customer left, said "I'll pay later", or we forgot to ask), and a cash payment where we had no change and sent the balance back by UPI. Both are now recorded, so Sales, the cash drawer and the GPay check all add up.</p>
+<div class="row">
+
+<div><div class="label">1 · Finish order: "Not paid yet"</div>
+<div class="phone"><div class="top">ORDERS</div><div class="dim"></div>
+<div class="sheet">
+<div style="display:flex;justify-content:space-between;font-weight:900;font-size:18px"><span>Finish order #34</span><span style="color:#6b7280">✕</span></div>
+<div style="font-size:14px;color:#4b5563;margin:2px 0 10px">2 items · 1× Latte, 1× Mocha</div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;background:#f3f4f6;border-radius:12px;padding:12px;margin-bottom:10px"><b>Total</b><span class="big">₹340</span></div>
+<div class="sec">How did they pay?</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div class="btn out">UPI</div><div class="btn out">Cash</div></div>
+<div style="display:flex;gap:6px;margin:8px 0 10px;justify-content:center"><span class="pill">Split cash + UPI</span><span class="pill">Pay separately</span></div>
+<div class="btn" style="background:#fef2f2;border:2px solid #dc2626;color:#b91c1c">Not paid yet</div>
+<div style="border:2px solid #fecaca;border-radius:12px;padding:10px;margin-top:8px">
+<div style="font-size:13px;font-weight:800;color:#4b5563;margin-bottom:6px">WHO OWES IT? <span style="font-weight:400">(optional, tap one)</span></div>
+<div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill" style="background:#111827;color:#fff;border-color:#111827">Rahul (regular)</span><span class="pill">Table 2</span><span class="pill">Staff</span><span class="pill">+ Name</span></div>
+<div class="btn" style="background:#dc2626;color:#fff;margin-top:10px">Finish as unpaid · ₹340</div>
+</div>
+</div></div>
+<div class="cap">A new <b>Not paid yet</b> button in the finish sheet. Tap it, optionally tap who owes it (recent customers, a table, or staff), then <b>Finish as unpaid</b>: 2 taps. The drink is still marked made, but the money is tracked as <b>owed</b>, not sold.</div></div>
+
+<div><div class="label">2 · Orders: unpaid list that never gets lost</div>
+<div class="phone"><div class="page" style="padding-top:10px">
+<div style="display:flex;background:#f3f4f6;border-radius:14px;padding:4px;gap:4px;font-weight:800;font-size:15px"><span style="flex:1;text-align:center;padding:8px;border-radius:10px">Today</span><span style="flex:1;text-align:center;padding:8px;border-radius:10px;background:#fff;color:#b91c1c;box-shadow:0 1px 3px rgba(0,0,0,.12)">Unpaid ₹580</span><span style="flex:1;text-align:center;padding:8px;border-radius:10px">History</span></div>
+<div class="card" style="margin:10px 0;border:2px solid #fca5a5">
+<div style="display:flex;justify-content:space-between"><b style="font-size:18px">#34 · Rahul</b><span style="font-size:13px;color:#4b5563">today 6:40 pm</span></div>
+<div style="font-size:14px;color:#374151;margin:4px 0 8px">1× Latte · 1× Mocha</div>
+<div style="display:flex;justify-content:space-between;align-items:center"><span class="tag" style="background:#fee2e2;color:#b91c1c;font-size:13px">UNPAID</span><span class="big" style="font-size:22px">₹340</span></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px"><div class="btn dark" style="padding:10px">Got UPI</div><div class="btn out" style="padding:10px">Got cash</div></div>
+</div>
+<div class="card" style="margin:10px 0;border:2px solid #fca5a5">
+<div style="display:flex;justify-content:space-between"><b style="font-size:18px">#29 · Table 2</b><span style="font-size:13px;color:#b45309;font-weight:800">2 days ago</span></div>
+<div style="font-size:14px;color:#374151;margin:4px 0 8px">1× Cold Brew</div>
+<div style="display:flex;justify-content:space-between;align-items:center"><span class="tag" style="background:#fee2e2;color:#b91c1c;font-size:13px">UNPAID</span><span class="big" style="font-size:22px">₹200</span></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px"><div class="btn dark" style="padding:10px">Got UPI</div><div class="btn out" style="padding:10px">Got cash</div></div>
+</div>
+<div class="card" style="margin:10px 0;border:2px solid #fca5a5">
+<div style="display:flex;justify-content:space-between"><b style="font-size:18px">#21 · Staff (Manna)</b><span style="font-size:13px;color:#b45309;font-weight:800">5 days ago</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><span style="font-size:14px">1× Espresso</span><span class="big" style="font-size:22px">₹40</span></div>
+<div style="font-size:13px;color:#6b7280;margin-top:6px;text-align:right">⋯ Won't get it (write off)</div>
+</div>
+</div></div>
+<div class="cap">A third tab in Orders, <b>Unpaid</b>, with the total owed. Unpaid orders <b>carry over day to day</b> until someone taps <b>Got UPI</b> or <b>Got cash</b> (1 tap). The money is then added to the day it was <b>actually collected</b>. If it's never coming, <b>Won't get it</b> writes it off, which shows as a loss in Sales, not a silent gap.</div></div>
+
+<div><div class="label">3 · Cash with no change: send change by UPI</div>
+<div class="phone"><div class="top">ORDERS</div><div class="dim"></div>
+<div class="sheet">
+<div style="display:flex;justify-content:space-between;font-weight:900;font-size:18px"><span>Finish order #35 · Cash</span><span style="color:#6b7280">✕</span></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;background:#f3f4f6;border-radius:12px;padding:12px;margin:10px 0"><b>Total</b><span class="big">₹340</span></div>
+<div class="sec">Cash they gave you</div>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px"><div class="btn ghost" style="padding:10px 4px">Exact</div><div class="btn ghost" style="padding:10px 4px">₹400</div><div class="btn dark" style="padding:10px 4px">₹500</div><div class="btn ghost" style="padding:10px 4px">₹2000</div></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;background:#fef3c7;border-radius:12px;padding:12px;margin:12px 0"><b>Change to give back</b><span class="big">₹160</span></div>
+<div class="sec">How did you give the change?</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div class="btn out">Cash from drawer</div><div class="btn dark">Sent by UPI</div></div>
+<div style="font-size:12.5px;color:#4b5563;background:#f9fafb;border-radius:10px;padding:8px;margin-top:10px"><b>Saved as:</b> cash in <b>₹500</b> · UPI sent back <b>₹160</b> · sale <b>₹340</b></div>
+<div class="btn" style="background:#16a34a;color:#fff;margin-top:10px">✓ Finish order · ₹340</div>
+</div></div>
+<div class="cap">After tapping <b>Cash</b>, tap the note they handed over. The app works out the <b>change</b> (₹500 − ₹340 = ₹160). If you send it from your phone by UPI, tap <b>Sent by UPI</b>. Exact cash skips all of this, so normal orders stay 1 tap.</div></div>
+
+<div><div class="label">4 · Day check: everything adds up</div>
+<div class="phone"><div class="page">
+<div style="font-size:20px;font-weight:900">Day check · Sat 19 Dec</div>
+<div class="card" style="margin:10px 0">
+<b>Cash drawer</b>
+<div class="line" style="font-size:14px"><span>Cash taken in</span><b>₹4,700</b></div>
+<div class="line" style="font-size:14px"><span>Change given in cash</span><b>−₹360</b></div>
+<div class="line" style="font-size:14px;border:0"><span><b>Expected in drawer</b></span><b>₹4,340</b></div>
+</div>
+<div class="card" style="margin:10px 0">
+<div style="display:flex;justify-content:space-between"><b>UPI</b><span style="font-size:13px;color:#4b5563">tick each in GPay</span></div>
+<div class="line" style="font-size:14px"><span><span class="chk on">✓</span>↓ ₹240 · #31 · received</span></div>
+<div class="line" style="font-size:14px;color:#1d4ed8"><span><span class="chk"></span>↑ ₹160 · #35 · <b>change sent</b></span></div>
+<div class="line" style="font-size:14px;border:0"><span><span class="chk on">✓</span>↓ ₹340 · #34 · Rahul paid late</span></div>
+<div style="font-size:13px;margin-top:4px">Received ₹3,980 − sent ₹160 = <b>₹3,820 net</b></div>
+</div>
+<div class="card" style="margin:10px 0;border:2px solid #fca5a5">
+<div style="display:flex;justify-content:space-between"><b>Still unpaid</b><b style="color:#b91c1c">₹240 · 2</b></div>
+<div style="font-size:13px;color:#4b5563;margin-top:4px">Not in the drawer or GPay, so it's not counted as missing money.</div>
+</div>
+<div class="card" style="margin:10px 0;background:#f0fdf4;border-color:#86efac">
+<div style="display:flex;justify-content:space-between;font-size:15px"><b>Sales today</b><b>₹8,160</b></div>
+<div style="font-size:13px;color:#4b5563;margin-top:2px">= drawer ₹4,340 + UPI ₹3,820</div>
+</div>
+</div></div>
+<div class="cap">In Day check, UPI change you sent shows as an <b>↑ outgoing</b> line to tick in GPay, like incoming payments. The <b>drawer</b> takes off cash change given, and <b>UPI</b> takes off UPI change sent. <b>Unpaid</b> money is listed on its own, so it never looks like cash went missing.</div></div>
+
+<div><div class="label">5 · How it's stored (one order, many money lines)</div>
+<div class="phone"><div class="page">
+<div style="font-size:18px;font-weight:900;margin-bottom:4px">Order #35 · ₹340</div>
+<div style="font-size:13px;color:#4b5563;margin-bottom:10px">Each order keeps a list of money movements. Totals come from these lines.</div>
+<table style="width:100%;border-collapse:collapse;font-size:13.5px">
+<tr style="text-align:left;color:#6b7280;font-size:12px"><th style="padding:6px 4px">Type</th><th>Method</th><th style="text-align:right">Amount</th></tr>
+<tr style="border-top:1px solid #e5e7eb"><td style="padding:8px 4px">Received</td><td>Cash</td><td style="text-align:right"><b>+₹500</b></td></tr>
+<tr style="border-top:1px solid #e5e7eb"><td style="padding:8px 4px">Change</td><td>UPI</td><td style="text-align:right;color:#1d4ed8"><b>−₹160</b></td></tr>
+<tr style="border-top:2px solid #111827"><td style="padding:8px 4px" colspan="2"><b>Paid (net)</b></td><td style="text-align:right"><b>₹340</b></td></tr>
+</table>
+<div class="sec" style="margin-top:16px">The three money states</div>
+<div class="line" style="font-size:14px"><span><span class="tag" style="background:#dcfce7;color:#15803d">PAID</span> lines add up to the total</span></div>
+<div class="line" style="font-size:14px"><span><span class="tag" style="background:#fee2e2;color:#b91c1c">UNPAID</span> lines are short of the total</span></div>
+<div class="line" style="font-size:14px"><span><span class="tag" style="background:#e5e7eb;color:#374151">WRITTEN OFF</span> marked "won't get it"</span></div>
+<div class="sec" style="margin-top:16px">Other examples</div>
+<div style="font-size:13.5px;line-height:1.6">
+<b>Unpaid, paid 2 days later:</b> no lines on the day → <b>Received UPI +₹340</b> added on the day Rahul pays.<br>
+<b>Paid UPI ₹500 for ₹340, change in cash:</b> Received UPI +₹500 · Change Cash −₹160.<br>
+<b>Split:</b> Received UPI +₹200 · Received Cash +₹140.
+</div>
+</div></div>
+<div class="cap">Instead of one "paid by" field, each order has a short list of <b>money in / money out</b> lines. That one change handles unpaid, paid later, split, pay separately, and change in either direction, and every report is just a sum of these lines.</div></div>
+
+</div>
+</body></html>
