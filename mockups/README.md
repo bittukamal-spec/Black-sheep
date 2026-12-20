@@ -37,3 +37,16 @@
 - `live-day-check/`: screenshots of the real Day check (chatbot branch `claude/day-check-close`) with test orders:
   1. top: totals, double-entry warning, From earlier days · 2. every order with UPI ticks · 3. edit an order (Not paid option)
   4. after marking #39 paid in cash · 5. OK, close the day sheet · 6. ticking a UPI there · 7. day closed · 8. earlier-day UPI found
+
+## Live: unpaid orders & change by UPI (`live-unpaid-change/`)
+
+Screenshots from the real app (local test data, iPhone 13):
+
+1. `1-cash-change-by-upi.png`: finish sheet, Cash → ₹500 handed over → change ₹160 → Sent by UPI.
+2. `2-not-paid-yet.png`: finish sheet, Not paid yet with who owes it.
+3. `3-today-after.png`: Orders → Today after finishing both.
+4. `4-unpaid-tab.png`: Orders → Unpaid, total owed, Got UPI / Got cash.
+5. `5-got-upi-and-write-off.png`: paid later by UPI; write-off confirm (owner only).
+6. `6-unpaid-after.png`: list after collecting and writing off.
+7–10. Day check: change sent shows as ↑ line to tick, "Paid today for earlier orders", cash drawer breakdown.
+11. `11-close-sheet.png`: close sheet with the outgoing change line and drawer breakdown.
