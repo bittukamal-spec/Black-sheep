@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vouchers, refunds and bank match</title>
+<style>
+:root{--ink:#111827;--muted:#4b5563;--line:#e5e7eb;--soft:#f3f4f6}
+*{box-sizing:border-box}body{margin:0;background:#e5e7eb;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1{font-size:20px;margin:20px 20px 4px}h2{font-size:17px;margin:4px 20px 10px;color:#374151}
+.lead{margin:0 20px 14px;color:#374151;font-size:14px;max-width:1240px;line-height:1.5}
+.row{display:flex;flex-wrap:wrap;gap:22px;padding:0 20px 26px;align-items:flex-start}
+.phone{width:375px;height:760px;background:#f9fafb;border-radius:28px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.18);position:relative}
+.label{font-weight:800;font-size:15px;margin-bottom:8px}.cap{width:375px;font-size:13px;color:#374151;margin-top:8px;line-height:1.45}.cap b{color:var(--ink)}
+.top{background:#111827;color:#fff;padding:14px 16px;font-weight:800;letter-spacing:2px;font-size:13px}
+.pill{border:1.5px solid #d1d5db;border-radius:999px;padding:5px 10px;font-size:12.5px;font-weight:800;white-space:nowrap;background:#fff;display:inline-block}
+.pill.on{background:#111827;color:#fff;border-color:#111827}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:22px 22px 0 0;padding:16px}
+.btn{border-radius:12px;padding:12px;text-align:center;font-weight:900;font-size:15px}
+.dark{background:#111827;color:#fff}.out{border:2px solid #d1d5db}.sel{background:#111827;color:#fff;border:2px solid #111827}
+.green{background:#16a34a;color:#fff}.red{background:#dc2626;color:#fff}
+.line{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--soft);font-size:14.5px}
+.line:last-child{border-bottom:0}
+.chk{width:24px;height:24px;border-radius:7px;border:2px solid #9ca3af;display:inline-grid;place-items:center;margin-right:9px;font-size:14px;font-weight:900;flex-shrink:0}
+.chk.on{background:#16a34a;border-color:#16a34a;color:#fff}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;margin:10px 12px}
+.big{font-size:26px;font-weight:900}
+.tag{border-radius:999px;padding:2px 8px;font-size:11px;font-weight:900;white-space:nowrap}
+.sec{font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin:12px 0 6px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.note{font-size:12.5px;color:#374151;background:#f3f4f6;border-radius:10px;padding:8px 10px;margin-top:8px}
+.tabs{display:flex;background:#f3f4f6;border:1px solid var(--line);border-radius:12px;padding:3px;margin:10px 12px;font-size:13px;font-weight:700}
+.tabs span{flex:1;text-align:center;padding:7px 0;border-radius:9px;color:#4b5563}.tabs .on{background:#fff;color:#111827;box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.sub{font-size:12px;color:#6b7280}
+.amt{font-weight:900}
+</style></head><body>
+<h1>Vouchers, refunds &amp; bank statement match</h1>
+<p class="lead">Three fixes for event-day accounting. <b>Vouchers</b> become a payment type (no more notes). <b>Cancels and refunds</b> are recorded as money going back, with a reason, never by deleting the order. <b>Upload the UPI statement</b> at day end and the app ticks every payment it can match, so you only look at the few it can't.</p>
+
+<h2>A · Vouchers</h2>
+<div class="row">
+
+<div><div class="label">1 · Finish order: pay with a voucher</div>
+<div class="phone"><div class="top">ORDERS</div><div class="dim"></div>
+<div class="sheet">
+<div style="display:flex;justify-content:space-between;font-weight:900;font-size:18px"><span>Finish order #52</span><span style="color:#6b7280">✕</span></div>
+<div style="font-size:14px;color:#4b5563;margin:2px 0 10px">2 items · 1× Latte, 1× Mocha</div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;background:#f3f4f6;border-radius:12px;padding:10px 12px;margin-bottom:8px"><b>Total</b><span class="big">₹340</span></div>
+<div class="sec">How did they pay?</div>
+<div class="g3"><div class="btn out">UPI</div><div class="btn out">Cash</div><div class="btn sel">Voucher</div></div>
+<div class="sec">Which voucher?</div>
+<div class="chips"><span class="pill on">Event pass</span><span class="pill">Gift voucher</span><span class="pill">Free drink</span><span class="pill">Staff drink</span><span class="pill">Partner coupon</span></div>
+<div style="display:flex;gap:8px;margin-top:8px;align-items:center"><span style="font-size:13px;font-weight:800;color:#4b5563">Code</span><div style="flex:1;border:1.5px solid #d1d5db;border-radius:10px;padding:8px 10px;font-weight:800">EP-0417</div><span class="sub">optional</span></div>
+<div class="sec">Voucher covers</div>
+<div class="g2"><div class="btn out" style="font-size:14px">All ₹340</div><div class="btn sel" style="font-size:14px">₹200 · rest paid</div></div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;background:#fffbeb;border-radius:10px;padding:8px 10px"><b style="color:#92400e">Still to pay ₹140</b><span><span class="pill on">UPI</span> <span class="pill">Cash</span></span></div>
+<div class="note">Saved as: <b>Voucher ₹200</b> (Event pass · EP-0417) + <b>UPI ₹140</b></div>
+<div class="btn green" style="margin-top:10px">✓ Finish order · ₹340</div>
+</div></div>
+<div class="cap"><b>Voucher</b> sits next to UPI and Cash. Tap the kind, add the code if it has one, then say if it covers all or part. The rest is paid by UPI or cash in the same sheet. Nothing goes in the note any more.</div></div>
+
+<div><div class="label">2 · Admin → Vouchers: kinds &amp; balances</div>
+<div class="phone"><div class="top">ADMIN · VOUCHERS</div>
+<div class="card"><b>Kinds of voucher</b>
+<div class="line"><span><b>Event pass</b><br><span class="sub">Paid in advance to the organiser · ₹200 each</span></span><span class="tag" style="background:#dbeafe;color:#1e40af">PREPAID</span></div>
+<div class="line"><span><b>Gift voucher</b><br><span class="sub">Has a code and a balance</span></span><span class="tag" style="background:#dbeafe;color:#1e40af">PREPAID</span></div>
+<div class="line"><span><b>Free drink</b><br><span class="sub">Loyalty card, 10th coffee</span></span><span class="tag" style="background:#fee2e2;color:#991b1b">DISCOUNT</span></div>
+<div class="line"><span><b>Staff drink</b><br><span class="sub">Counted as cost, not sales</span></span><span class="tag" style="background:#f3f4f6;color:#374151">COST</span></div>
+<div class="line"><span><b>Partner coupon</b><br><span class="sub">Claim money from partner later</span></span><span class="tag" style="background:#fef3c7;color:#92400e">TO CLAIM</span></div>
+<div class="btn out" style="margin-top:6px;font-size:14px">+ Add kind</div>
+</div>
+<div class="card"><b>Gift vouchers with balance</b>
+<div class="line"><span><b>BS-1042</b> · Priya<br><span class="sub">₹500 · used 2× · last 18 Dec</span></span><span class="amt" style="color:#16a34a">₹160 left</span></div>
+<div class="line"><span><b>BS-1051</b> · Corporate<br><span class="sub">₹1,000 · not used yet</span></span><span class="amt" style="color:#16a34a">₹1,000 left</span></div>
+<div class="line"><span><b>BS-1007</b><br><span class="sub">₹300 · used up</span></span><span class="amt" style="color:#9ca3af">₹0</span></div>
+</div>
+</div>
+<div class="cap">Each kind says <b>how it counts</b>. <b>Prepaid</b>: money came earlier (event organiser, gift buyer). <b>Discount</b>: given free. <b>Cost</b>: staff drink. <b>To claim</b>: you're owed by a partner. Gift vouchers keep a <b>balance</b>, so a ₹500 voucher used for ₹340 shows ₹160 left.</div></div>
+
+</div>
+
+<h2>B · Cancel &amp; refund</h2>
+<div class="row">
+
+<div><div class="label">3 · Order ⋯ → Cancel or refund</div>
+<div class="phone"><div class="top">ORDERS</div><div class="dim"></div>
+<div class="sheet">
+<div style="display:flex;justify-content:space-between;font-weight:900;font-size:18px"><span>Cancel / refund #47</span><span style="color:#6b7280">✕</span></div>
+<div style="font-size:14px;color:#4b5563;margin:2px 0 4px">2× Cold Brew · ₹400 · paid <b>UPI ₹400</b></div>
+<div class="sec">What happened?</div>
+<div class="g2"><div class="btn out" style="font-size:14px">Cancel whole order</div><div class="btn sel" style="font-size:14px">Refund part</div></div>
+<div class="sec">Which items?</div>
+<div class="line"><span style="display:flex;align-items:center"><span class="chk on">✓</span>1× Cold Brew</span><b>₹200</b></div>
+<div class="line"><span style="display:flex;align-items:center"><span class="chk"></span>1× Cold Brew</span><span class="sub">₹200</span></div>
+<div class="sec">Why?</div>
+<div class="chips"><span class="pill">Wrong order</span><span class="pill on">Customer didn't like</span><span class="pill">Took too long</span><span class="pill">Out of stock</span><span class="pill">Entered by mistake</span></div>
+<div class="sec">Money back ₹200 by</div>
+<div class="g3"><div class="btn sel" style="font-size:13.5px">UPI sent</div><div class="btn out" style="font-size:13.5px">Cash</div><div class="btn out" style="font-size:13.5px">Voucher</div></div>
+<div class="btn red" style="margin-top:10px">Refund ₹200</div>
+</div></div>
+<div class="cap">From the order's <b>⋯</b> menu. Cancel the whole order or refund some items, pick a <b>reason</b> (1 tap), and how the money went back. <b>Voucher</b> = store credit for next time. Stock goes back for items not made. The order stays in the list, it's never deleted.</div></div>
+
+<div><div class="label">4 · How it shows in Orders</div>
+<div class="phone"><div class="top">ORDERS</div>
+<div class="tabs"><span class="on">Today</span><span>To make</span><span>Unpaid</span><span>History</span></div>
+<div class="card" style="border:2px solid #fecaca">
+<div style="display:flex;justify-content:space-between"><b>#47 · 3:40 pm</b><span class="tag" style="background:#fee2e2;color:#991b1b">PART REFUND</span></div>
+<div style="font-size:14px;margin-top:4px">1× Cold Brew <span style="float:right">₹200</span></div>
+<div style="font-size:14px;color:#9ca3af;text-decoration:line-through">1× Cold Brew <span style="float:right">₹200</span></div>
+<div class="note" style="margin-top:6px">UPI in ₹400 · <b style="color:#b91c1c">↑ UPI refund ₹200</b><br>Customer didn't like · by Asha · 3:52 pm</div>
+<div style="display:flex;justify-content:space-between;margin-top:8px;font-weight:900"><span>Sale now</span><span>₹200</span></div>
+</div>
+<div class="card" style="opacity:.75">
+<div style="display:flex;justify-content:space-between"><b style="text-decoration:line-through">#45 · 3:15 pm</b><span class="tag" style="background:#e5e7eb;color:#374151">CANCELLED</span></div>
+<div style="font-size:14px;color:#9ca3af;text-decoration:line-through">1× Latte · 1× Mocha <span style="float:right">₹340</span></div>
+<div class="note">Not paid, not made · Entered by mistake · by Ravi</div>
+</div>
+<div class="card" style="border:2px solid #fde68a">
+<div style="display:flex;justify-content:space-between"><b>#44 · 3:02 pm</b><span class="tag" style="background:#fef3c7;color:#92400e">REFUND · CASH</span></div>
+<div style="font-size:14px;color:#9ca3af;text-decoration:line-through">1× Cappuccino <span style="float:right">₹120</span></div>
+<div class="note">Cash in ₹120 · <b style="color:#b91c1c">↑ cash back ₹120</b> from drawer<br>Took too long · by Asha</div>
+</div>
+</div>
+<div class="cap">Cancelled and refunded orders stay visible, crossed out, with <b>who, when, why</b> and how the money went back. Sales, the cash drawer and the UPI check all adjust on their own. Admin → Sales gets a "Refunds &amp; cancels" line with reasons, so you can see patterns.</div></div>
+
+</div>
+
+<h2>C · Match with the bank statement</h2>
+<div class="row">
+
+<div><div class="label">5 · Day check → Match with bank</div>
+<div class="phone"><div class="top">ADMIN · DAY CHECK</div>
+<div class="card"><b style="font-size:16px">Match UPI with your bank</b>
+<p style="font-size:13.5px;color:#374151;margin:6px 0 10px">Download today's statement and upload it here. The app ticks every payment it can match.</p>
+<div class="sec" style="margin-top:4px">Where to download it</div>
+<div class="line"><span>📱 <b>GPay for Business</b><br><span class="sub">Payments → Download → CSV</span></span><span>›</span></div>
+<div class="line"><span>📱 <b>PhonePe Business</b><br><span class="sub">History → Download statement</span></span><span>›</span></div>
+<div class="line"><span>🏦 <b>Bank app</b><br><span class="sub">Statement → Excel / CSV for 1 day</span></span><span>›</span></div>
+<div class="btn dark" style="margin-top:10px">⬆ Upload statement</div>
+<div class="note">Excel, CSV or PDF. Only amount, time and UPI ref are read. Nothing leaves the app.</div>
+</div>
+<div class="card" style="background:#f0fdf4;border-color:#bbf7d0">
+<div style="display:flex;justify-content:space-between"><b>Reading GPay_20Dec.csv</b><span class="sub">done</span></div>
+<div style="font-size:14px;margin-top:4px">96 payments in · 3 out (refunds / change)</div>
+<div style="height:8px;background:#dcfce7;border-radius:9px;margin-top:8px"><div style="height:8px;width:100%;background:#16a34a;border-radius:9px"></div></div>
+</div>
+</div>
+<div class="cap">At day end, download the statement from GPay or PhonePe Business, or the bank app, and upload it in <b>Day check</b>. It can also be done the next morning, so late settlements are included.</div></div>
+
+<div><div class="label">6 · Results: only look at what didn't match</div>
+<div class="phone"><div class="top">ADMIN · DAY CHECK</div>
+<div class="card" style="background:#f0fdf4;border-color:#bbf7d0;display:flex;justify-content:space-between;align-items:center"><span><b style="font-size:16px">✓ 91 matched</b><br><span class="sub">ticked automatically · amount + time</span></span><span class="big" style="color:#16a34a">₹23,940</span></div>
+<div class="card" style="border:2px solid #fde68a"><b>2 need you · same amount, close time</b>
+<div class="line"><span><b>₹170</b> · 4:12 pm · ref …8821</span><span class="sub">which order?</span></div>
+<div class="chips" style="margin:2px 0 4px"><span class="pill on">#61 · 4:10 pm</span><span class="pill">#62 · 4:11 pm</span></div>
+</div>
+<div class="card" style="border:2px solid #bfdbfe"><b>3 in bank, not in app</b>
+<div class="line"><span><b>₹200</b> · 5:31 pm · Rahul K</span><span class="chips"><span class="pill">Paid unpaid #44</span></span></div>
+<div class="line"><span><b>₹1,000</b> · 11:02 am · Priya S</span><span class="chips"><span class="pill">Gift voucher sale</span></span></div>
+<div class="line"><span><b>₹90</b> · 6:45 pm</span><span class="chips"><span class="pill">Add order</span><span class="pill">Not ours</span></span></div>
+</div>
+<div class="card" style="border:2px solid #fecaca"><b>2 orders, no money in bank</b>
+<div class="line"><span>#58 · 3:30 pm · UPI ₹140</span><b style="color:#b91c1c">not received</b></div>
+<div class="line"><span>#73 · 7:02 pm · UPI ₹260</span><b style="color:#b91c1c">not received</b></div>
+</div>
+</div>
+<div class="cap">Each bank payment is matched to an order by <b>amount and time (±10 min)</b>. Refunds and UPI change sent are matched to their ↑ lines. Only three kinds are left for you: <b>which of two orders</b>, <b>money with no order</b> (often an unpaid order paid later, or a gift voucher), and <b>orders with no money</b>, which go to not received.</div></div>
+
+<div><div class="label">7 · Event day summary</div>
+<div class="phone"><div class="top">ADMIN · DAY SUMMARY · 20 DEC</div>
+<div class="card">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><b>Sales (after refunds)</b><span class="big">₹38,630</span></div>
+<div class="sub">142 orders · 3 cancelled · 2 refunded</div>
+</div>
+<div class="card"><b>How it was paid</b>
+<div class="line"><span>UPI in</span><b>₹24,140</b></div>
+<div class="line"><span>Cash in</span><b>₹9,870</b></div>
+<div class="line"><span>Event pass</span><b>₹4,200</b></div>
+<div class="line"><span>Gift voucher</span><b>₹500</b></div>
+<div class="line"><span>Free drink / staff</span><b style="color:#6b7280">₹680</b></div>
+<div class="line"><span style="color:#b91c1c">Refunds (UPI ₹200, cash ₹120)</span><b style="color:#b91c1c">−₹320</b></div>
+<div class="line"><span style="color:#b91c1c">Change sent by UPI</span><b style="color:#b91c1c">−₹160</b></div>
+<div class="line"><span>Still unpaid</span><b style="color:#b91c1c">₹400</b></div>
+</div>
+<div class="card"><b>Should be</b>
+<div class="line"><span>💵 In the drawer</span><b>₹9,750</b></div>
+<div class="line"><span>🏦 UPI in bank (net)</span><b>₹23,780 <span class="tag" style="background:#dcfce7;color:#166534">✓ matched</span></b></div>
+<div class="line"><span>🎫 To claim from organiser</span><b>₹4,200</b></div>
+</div>
+<div class="btn out" style="margin:0 12px;font-size:14px">Share as PDF / WhatsApp</div>
+</div>
+<div class="cap">One page for the day or event: <b>sales after refunds</b>, each payment type including vouchers, refunds, change, and what's still unpaid. Then the three things to check: <b>cash in drawer</b>, <b>UPI in bank</b> (ticked by the statement match), and <b>money to claim</b> from the organiser for event passes.</div></div>
+
+</div>
+</body></html>

@@ -50,3 +50,15 @@ Screenshots from the real app (local test data, iPhone 13):
 6. `6-unpaid-after.png`: list after collecting and writing off.
 7–10. Day check: change sent shows as ↑ line to tick, "Paid today for earlier orders", cash drawer breakdown.
 11. `11-close-sheet.png`: close sheet with the outgoing change line and drawer breakdown.
+
+## Vouchers, refunds & bank statement match (`vouchers-refunds-statement.html`)
+
+Full page: `vouchers-refunds-statement.png`; each phone: `vouchers-refunds-statement-1…7.png`.
+
+1. Finish order: Voucher as a payment type (kind, code, covers all or part, rest by UPI/cash).
+2. Admin → Vouchers: kinds (prepaid / discount / cost / to claim) and gift voucher balances.
+3. Order ⋯ → Cancel or refund: whole or some items, reason, money back by UPI / cash / voucher.
+4. Orders list: cancelled and refunded orders crossed out with who, when, why.
+5. Day check → Match with bank: upload the GPay / PhonePe Business / bank statement.
+6. Match results: auto-ticked, two-order clashes, bank money with no order, orders with no money.
+7. Event day summary: sales after refunds, each payment type, drawer, UPI in bank, money to claim.
