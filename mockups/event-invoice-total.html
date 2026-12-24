@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Event invoice total</title>
+<style>
+:root{--ink:#111827;--muted:#4b5563;--line:#e5e7eb;--soft:#f3f4f6}
+*{box-sizing:border-box}body{margin:0;background:#e5e7eb;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1{font-size:20px;margin:20px 20px 4px}h2{font-size:17px;margin:4px 20px 10px;color:#374151}
+.lead{margin:0 20px 14px;color:#374151;font-size:14px;max-width:1240px;line-height:1.5}
+.row{display:flex;flex-wrap:wrap;gap:22px;padding:0 20px 26px;align-items:flex-start}
+.phone{width:375px;height:760px;background:#f9fafb;border-radius:28px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.18);position:relative}
+.label{font-weight:800;font-size:15px;margin-bottom:8px}.cap{width:375px;font-size:13px;color:#374151;margin-top:8px;line-height:1.45}.cap b{color:var(--ink)}
+.top{background:#111827;color:#fff;padding:14px 16px;font-weight:800;letter-spacing:2px;font-size:13px}
+.pill{border:1.5px solid #d1d5db;border-radius:999px;padding:5px 10px;font-size:12.5px;font-weight:800;white-space:nowrap;background:#fff;display:inline-block}
+.pill.on{background:#111827;color:#fff;border-color:#111827}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:22px 22px 0 0;padding:16px}
+.btn{border-radius:12px;padding:12px;text-align:center;font-weight:900;font-size:15px}
+.dark{background:#111827;color:#fff}.out{border:2px solid #d1d5db}.sel{background:#111827;color:#fff;border:2px solid #111827}
+.green{background:#16a34a;color:#fff}.red{background:#dc2626;color:#fff}
+.line{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--soft);font-size:14.5px}
+.line:last-child{border-bottom:0}
+.chk{width:24px;height:24px;border-radius:7px;border:2px solid #9ca3af;display:inline-grid;place-items:center;margin-right:9px;font-size:14px;font-weight:900;flex-shrink:0}
+.chk.on{background:#16a34a;border-color:#16a34a;color:#fff}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;margin:10px 12px}
+.big{font-size:26px;font-weight:900}
+.tag{border-radius:999px;padding:2px 8px;font-size:11px;font-weight:900;white-space:nowrap}
+.sec{font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin:12px 0 6px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.note{font-size:12.5px;color:#374151;background:#f3f4f6;border-radius:10px;padding:8px 10px;margin-top:8px}
+.tabs{display:flex;background:#f3f4f6;border:1px solid var(--line);border-radius:12px;padding:3px;margin:10px 12px;font-size:13px;font-weight:700}
+.tabs span{flex:1;text-align:center;padding:7px 0;border-radius:9px;color:#4b5563}.tabs .on{background:#fff;color:#111827;box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.sub{font-size:12px;color:#6b7280}
+.amt{font-weight:900}
+</style></head><body>
+<h1>Event invoice: one total amount</h1>
+<p class="lead">A simple Black Sheep invoice for the organiser: who it's for, what it's for, and the <b>total amount</b>. No order list. Make it in Admin, share the PDF, and mark it paid when the money comes. <i>Organiser name and numbers are examples.</i></p>
+
+<div class="row">
+
+<div><div class="label">1 · Admin → Invoices</div>
+<div class="phone"><div class="top">ADMIN · INVOICES</div>
+<div class="card" style="display:flex;justify-content:space-between;align-items:center"><span><b>Owed to you</b><br><span class="sub">1 invoice not paid yet</span></span><span class="big" style="color:#1e40af">₹24,000</span></div>
+<div class="btn dark" style="margin:10px 12px">+ New invoice</div>
+<div class="card" style="border:2px solid #bfdbfe">
+<div style="display:flex;justify-content:space-between"><b>BS-001 · Sunset Fest Pvt Ltd</b><span class="tag" style="background:#dbeafe;color:#1e40af">SENT</span></div>
+<div class="sub">Coupons, Sunset Fest 13–14 Dec · due 8 Jan</div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><span><span class="pill">Share</span> <span class="pill">Remind</span></span><b style="font-size:18px">₹24,000</b></div>
+<div class="btn green" style="margin-top:8px;font-size:14px">Got payment</div>
+</div>
+<div class="card" style="opacity:.7">
+<div style="display:flex;justify-content:space-between"><b>BS-000 · Office order</b><span class="tag" style="background:#dcfce7;color:#166534">PAID</span></div>
+<div class="sub">Paid 2 Dec · bank transfer</div>
+<div style="text-align:right;font-weight:900">₹3,500</div>
+</div>
+</div>
+<div class="cap">A new <b>Invoices</b> page in Admin: what's owed to you, a <b>New invoice</b> button, and each invoice with its status (Sent, Paid).</div></div>
+
+<div><div class="label">2 · New invoice: just the total</div>
+<div class="phone"><div class="top">ADMIN · INVOICES</div><div class="dim"></div>
+<div class="sheet">
+<div style="display:flex;justify-content:space-between;font-weight:900;font-size:18px"><span>New invoice · BS-001</span><span style="color:#6b7280">✕</span></div>
+<div class="sec">Bill to</div>
+<div class="chips"><span class="pill on">Sunset Fest Pvt Ltd</span><span class="pill">+ New</span></div>
+<div class="note" style="margin-top:6px">Sunset Fest Pvt Ltd · address · GSTIN (optional)</div>
+<div class="sec">For</div>
+<div style="border:1.5px solid #d1d5db;border-radius:10px;padding:9px 10px;font-weight:700;font-size:14px">Coffee &amp; food served against event coupons, Sunset Fest, 13–14 Dec 2026</div>
+<div class="sec">Total amount</div>
+<div style="border:2px solid #111827;border-radius:12px;padding:10px 12px;font-size:26px;font-weight:900">₹ 24,000</div>
+<div class="sec">GST</div>
+<div class="g3"><div class="btn sel" style="font-size:13px">None</div><div class="btn out" style="font-size:13px">5% extra</div><div class="btn out" style="font-size:13px">Included</div></div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:14px"><span>Pay within</span><span><span class="pill">7 days</span> <span class="pill on">15 days</span> <span class="pill">30</span></span></div>
+<div class="btn dark" style="margin-top:12px">Make invoice · ₹24,000</div>
+</div></div>
+<div class="cap">Tap the organiser (saved after the first time), write what it's for, type the <b>total</b>. GST optional. The invoice number fills in by itself.</div></div>
+
+<div><div class="label">3 · The invoice (PDF)</div>
+<div class="phone" style="background:#e5e7eb"><div class="top">PREVIEW</div>
+<div style="background:#fff;margin:10px;border-radius:6px;padding:16px;font-size:12px;line-height:1.5;box-shadow:0 1px 4px rgba(0,0,0,.15)">
+<div style="display:flex;justify-content:space-between;align-items:flex-start">
+<div><div style="font-size:21px;font-weight:900;letter-spacing:1px">BLACK SHEEP</div><div class="sub" style="font-size:10.5px">Coffee cart · your address<br>Phone · GSTIN (if any)</div></div>
+<div style="text-align:right"><div style="font-weight:900;font-size:15px">INVOICE</div><div style="font-size:10.5px">BS-001<br>24 Dec 2026<br>Due 8 Jan 2027</div></div>
+</div>
+<div style="border-top:2px solid #111827;margin:12px 0 10px"></div>
+<div><b>Bill to</b><br>Sunset Fest Pvt Ltd<br><span class="sub" style="font-size:10.5px">Address · GSTIN</span></div>
+<table style="width:100%;border-collapse:collapse;margin-top:14px;font-size:12px">
+<tr style="background:#f3f4f6"><th style="text-align:left;padding:6px">Description</th><th style="padding:6px;text-align:right">Amount</th></tr>
+<tr><td style="padding:8px 6px">Coffee &amp; food served against event coupons, Sunset Fest, 13–14 Dec 2026</td><td style="text-align:right;vertical-align:top;padding-top:8px">24,000</td></tr>
+<tr style="border-top:2px solid #111827;font-weight:900;font-size:14px"><td style="padding:8px 6px">Total</td><td style="text-align:right">₹24,000</td></tr>
+</table>
+<div style="margin-top:10px"><b>Amount in words:</b> Rupees twenty-four thousand only</div>
+<div style="margin-top:12px;background:#f3f4f6;border-radius:6px;padding:8px 10px"><b>Pay to</b><br>UPI: your UPI ID<br>A/c number · IFSC · account name</div>
+<div style="text-align:right;margin-top:22px;font-size:11px">For Black Sheep<br><br><br><b>Authorised signatory</b></div>
+</div>
+</div>
+<div class="cap">One clean page: your details (set once in Admin), theirs, one line with what it's for, the <b>total</b> in figures and words, and how to pay.</div></div>
+
+<div><div class="label">4 · Send, then mark paid</div>
+<div class="phone"><div class="top">ADMIN · INVOICES</div><div class="dim"></div>
+<div class="sheet">
+<div style="font-weight:900;font-size:18px">✓ Invoice BS-001 ready</div>
+<div class="sub" style="margin:2px 0 10px">Sunset Fest Pvt Ltd · ₹24,000 · due 8 Jan</div>
+<div class="btn green">Share on WhatsApp</div>
+<div class="g2" style="margin-top:8px"><div class="btn out" style="font-size:14px">✉ Email</div><div class="btn out" style="font-size:14px">⬇ Save PDF</div></div>
+<div class="note">Sent with the PDF: <i>"Hi, please find Black Sheep's invoice BS-001 for Sunset Fest coupons (13–14 Dec): ₹24,000, due 8 Jan. Thank you!"</i></div>
+<div style="border-top:1px solid #e5e7eb;margin:12px 0 4px"></div>
+<b>Later: Got payment</b>
+<div class="line"><span>Paid by</span><span><span class="pill on">Bank</span> <span class="pill">UPI</span> <span class="pill">Cheque</span></span></div>
+<div class="line"><span>Amount received</span><b>₹24,000</b></div>
+<div class="line"><span>TDS cut (if any)</span><span class="sub">₹0</span></div>
+<div class="note">The coupon orders still sitting in <b>Orders → Unpaid</b> can be cleared in one tap here ("mark coupon orders from 13–14 Dec as paid by this invoice"), so they don't stay as owed.</div>
+</div></div>
+<div class="cap">Share as a PDF on WhatsApp or email. When they pay, tap <b>Got payment</b>: the invoice shows <b>Paid</b> and the money counts on that day. Optional: clear the event's coupon orders from Unpaid at the same time.</div></div>
+
+</div>
+</body></html>

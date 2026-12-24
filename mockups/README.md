@@ -73,3 +73,12 @@ Full page: `event-invoice.png`; each phone: `event-invoice-1…6.png`. Organiser
 4. Send: WhatsApp / Email with the PDF and a ready message, Save PDF, or a link.
 5. Unpaid tab: one invoice card; Got payment (bank / UPI / cheque, TDS) marks all orders paid; reminder.
 6. Admin → Settings: business details, UPI/bank, numbering, saved organisers.
+
+## Event invoice, total only (`event-invoice-total.html`) — replaces the order-based version
+
+Full page: `event-invoice-total.png`; each phone: `event-invoice-total-1…4.png`. Example names and numbers.
+
+1. Admin → Invoices: owed total, New invoice, list with Sent / Paid.
+2. New invoice: bill to, what it's for, total amount, GST, due date.
+3. The PDF: one line, total in figures and words, pay-to.
+4. Share on WhatsApp / Email / PDF; later Got payment (bank / UPI / cheque, TDS), optionally clearing the event's coupon orders from Unpaid.
