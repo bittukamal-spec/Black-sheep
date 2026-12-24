@@ -62,3 +62,14 @@ Full page: `vouchers-refunds-statement.png`; each phone: `vouchers-refunds-state
 5. Day check → Match with bank: upload the GPay / PhonePe Business / bank statement.
 6. Match results: auto-ticked, two-order clashes, bank money with no order, orders with no money.
 7. Event day summary: sales after refunds, each payment type, drawer, UPI in bank, money to claim.
+
+## Event invoice for coupon orders (`event-invoice.html`)
+
+Full page: `event-invoice.png`; each phone: `event-invoice-1…6.png`. Organiser name and numbers are examples.
+
+1. Orders → Unpaid → Select: filter by dates + note "coupon", select all.
+2. Make invoice: bill-to (saved organisers), event, items served or per-coupon rate, GST, due date.
+3. The PDF: Black Sheep details, items grouped, total in words, pay-to, page 2 order list.
+4. Send: WhatsApp / Email with the PDF and a ready message, Save PDF, or a link.
+5. Unpaid tab: one invoice card; Got payment (bank / UPI / cheque, TDS) marks all orders paid; reminder.
+6. Admin → Settings: business details, UPI/bank, numbering, saved organisers.

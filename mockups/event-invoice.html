@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Event invoice</title>
+<style>
+:root{--ink:#111827;--muted:#4b5563;--line:#e5e7eb;--soft:#f3f4f6}
+*{box-sizing:border-box}body{margin:0;background:#e5e7eb;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1{font-size:20px;margin:20px 20px 4px}h2{font-size:17px;margin:4px 20px 10px;color:#374151}
+.lead{margin:0 20px 14px;color:#374151;font-size:14px;max-width:1240px;line-height:1.5}
+.row{display:flex;flex-wrap:wrap;gap:22px;padding:0 20px 26px;align-items:flex-start}
+.phone{width:375px;height:760px;background:#f9fafb;border-radius:28px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.18);position:relative}
+.label{font-weight:800;font-size:15px;margin-bottom:8px}.cap{width:375px;font-size:13px;color:#374151;margin-top:8px;line-height:1.45}.cap b{color:var(--ink)}
+.top{background:#111827;color:#fff;padding:14px 16px;font-weight:800;letter-spacing:2px;font-size:13px}
+.pill{border:1.5px solid #d1d5db;border-radius:999px;padding:5px 10px;font-size:12.5px;font-weight:800;white-space:nowrap;background:#fff;display:inline-block}
+.pill.on{background:#111827;color:#fff;border-color:#111827}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:22px 22px 0 0;padding:16px}
+.btn{border-radius:12px;padding:12px;text-align:center;font-weight:900;font-size:15px}
+.dark{background:#111827;color:#fff}.out{border:2px solid #d1d5db}.sel{background:#111827;color:#fff;border:2px solid #111827}
+.green{background:#16a34a;color:#fff}.red{background:#dc2626;color:#fff}
+.line{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--soft);font-size:14.5px}
+.line:last-child{border-bottom:0}
+.chk{width:24px;height:24px;border-radius:7px;border:2px solid #9ca3af;display:inline-grid;place-items:center;margin-right:9px;font-size:14px;font-weight:900;flex-shrink:0}
+.chk.on{background:#16a34a;border-color:#16a34a;color:#fff}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;margin:10px 12px}
+.big{font-size:26px;font-weight:900}
+.tag{border-radius:999px;padding:2px 8px;font-size:11px;font-weight:900;white-space:nowrap}
+.sec{font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin:12px 0 6px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.note{font-size:12.5px;color:#374151;background:#f3f4f6;border-radius:10px;padding:8px 10px;margin-top:8px}
+.tabs{display:flex;background:#f3f4f6;border:1px solid var(--line);border-radius:12px;padding:3px;margin:10px 12px;font-size:13px;font-weight:700}
+.tabs span{flex:1;text-align:center;padding:7px 0;border-radius:9px;color:#4b5563}.tabs .on{background:#fff;color:#111827;box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.sub{font-size:12px;color:#6b7280}
+.amt{font-weight:900}
+</style></head><body>
+<h1>Event invoice: bill the organiser for coupon orders</h1>
+<p class="lead">Coupon orders at an event were saved as <b>Not paid</b>, so they're already waiting in <b>Orders → Unpaid</b>. Pick them, make a Black Sheep invoice for the organiser, send the PDF, and tap <b>Got payment</b> once when they pay. Sales, Day check and the bank then all match. <i>Organiser name and all numbers are examples.</i></p>
+
+<div class="row">
+
+<div><div class="label">1 · Orders → Unpaid: pick the coupon orders</div>
+<div class="phone"><div class="top">ORDERS</div>
+<div class="tabs"><span>Today</span><span>To make</span><span class="on" style="white-space:nowrap">Unpaid <span class="tag" style="background:#dc2626;color:#fff;white-space:nowrap">₹4,040</span></span><span>History</span></div>
+<div style="display:flex;gap:6px;padding:0 12px;flex-wrap:wrap">
+<span class="pill on">13–14 Dec</span><span class="pill on">Note: coupon</span><span class="pill">Clear</span>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 14px 0;font-size:13px"><b>19 orders found</b><span style="font-weight:800;text-decoration:underline">Select all</span></div>
+<div class="card" style="padding:4px 12px">
+<div class="line"><span style="display:flex;align-items:center"><span class="chk on">✓</span><span><b>#118</b> · 13 Dec, 5:10 pm<br><span class="sub">2× Cold Brew · note: coupon</span></span></span><b>₹400</b></div>
+<div class="line"><span style="display:flex;align-items:center"><span class="chk on">✓</span><span><b>#121</b> · 13 Dec, 5:24 pm<br><span class="sub">1× Latte · note: coupon</span></span></span><b>₹170</b></div>
+<div class="line"><span style="display:flex;align-items:center"><span class="chk on">✓</span><span><b>#126</b> · 13 Dec, 5:40 pm<br><span class="sub">1× Mocha · 1× Cookie · coupon</span></span></span><b>₹250</b></div>
+<div class="line"><span style="display:flex;align-items:center"><span class="chk on">✓</span><span><b>#131</b> · 13 Dec, 6:02 pm<br><span class="sub">1× Americano · coupon x2</span></span></span><b>₹150</b></div>
+<div class="line"><span style="display:flex;align-items:center"><span class="chk"></span><span><b>#140</b> · 13 Dec, 6:30 pm · Rahul<br><span class="sub">1× Latte · note: no coupon, will pay</span></span></span><span class="sub">₹170</span></div>
+<div class="line" style="color:#9ca3af"><span>… 14 more</span><span></span></div>
+</div>
+<div style="position:absolute;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e5e7eb;padding:12px">
+<div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:8px"><span><b>18 selected</b></span><b>₹3,870</b></div>
+<div class="btn dark">🧾 Make invoice</div>
+</div>
+</div>
+<div class="cap">A <b>Select</b> mode in the Unpaid tab. Filter by the event dates and the word in the note (<b>coupon</b>), tap <b>Select all</b>, untick any that aren't coupons (like Rahul's "pay later"), then <b>Make invoice</b>.</div></div>
+
+<div><div class="label">2 · Make invoice: who and how</div>
+<div class="phone"><div class="top">ORDERS</div><div class="dim"></div>
+<div class="sheet" style="max-height:700px;overflow:hidden">
+<div style="display:flex;justify-content:space-between;font-weight:900;font-size:18px"><span>New invoice · BS-001</span><span style="color:#6b7280">✕</span></div>
+<div class="sub" style="margin-bottom:4px">18 orders · 13–14 Dec</div>
+<div class="sec">Bill to</div>
+<div class="chips"><span class="pill on">Sunset Fest Pvt Ltd</span><span class="pill">+ New</span></div>
+<div class="note" style="margin-top:6px">Sunset Fest Pvt Ltd · Attn: event manager<br>GSTIN 29ABCDE1234F1Z5 · events@… · 98xxxxxx10</div>
+<div class="sec">Event</div>
+<div style="border:1.5px solid #d1d5db;border-radius:10px;padding:8px 10px;font-weight:700">Sunset Fest 2026 · coupon redemptions</div>
+<div class="sec">How to bill</div>
+<div class="g2"><div class="btn sel" style="font-size:13.5px">Items served<br><span style="font-weight:600;font-size:12px">₹3,870</span></div><div class="btn out" style="font-size:13.5px">Per coupon<br><span style="font-weight:600;font-size:12px">count × ₹ rate</span></div></div>
+<div class="sec">GST</div>
+<div class="g3"><div class="btn sel" style="font-size:13px">None</div><div class="btn out" style="font-size:13px">5% extra</div><div class="btn out" style="font-size:13px">Included</div></div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:14px"><span>Pay within</span><span><span class="pill">7 days</span> <span class="pill on">15 days</span> <span class="pill">30</span></span></div>
+<div class="btn dark" style="margin-top:12px">Preview invoice · ₹3,870</div>
+</div></div>
+<div class="cap">Tap the organiser (saved after the first time) or add a new one. Choose to bill the <b>items served</b>, or a fixed <b>rate per coupon</b> if that's the deal. GST is optional. The invoice number goes up by itself (BS-001, BS-002…).</div></div>
+
+<div><div class="label">3 · The invoice (PDF)</div>
+<div class="phone" style="background:#e5e7eb"><div class="top">PREVIEW</div>
+<div style="background:#fff;margin:10px;border-radius:6px;padding:14px;font-size:11.5px;line-height:1.45;box-shadow:0 1px 4px rgba(0,0,0,.15)">
+<div style="display:flex;justify-content:space-between;align-items:flex-start">
+<div><div style="font-size:20px;font-weight:900;letter-spacing:1px">BLACK SHEEP</div><div class="sub" style="font-size:10.5px">Coffee cart · your address<br>Phone · GSTIN (if any)</div></div>
+<div style="text-align:right"><div style="font-weight:900;font-size:14px">INVOICE</div><div style="font-size:10.5px">BS-001<br>24 Dec 2026<br>Due 8 Jan 2027</div></div>
+</div>
+<div style="border-top:2px solid #111827;margin:10px 0 8px"></div>
+<div><b>Bill to</b><br>Sunset Fest Pvt Ltd<br><span class="sub" style="font-size:10.5px">GSTIN 29ABCDE1234F1Z5</span></div>
+<div style="margin-top:6px"><b>For:</b> Coffee served against event coupons, Sunset Fest 2026 (13–14 Dec)</div>
+<table style="width:100%;border-collapse:collapse;margin-top:8px;font-size:11px">
+<tr style="background:#f3f4f6"><th style="text-align:left;padding:4px">Item</th><th style="padding:4px">Qty</th><th style="padding:4px;text-align:right">Rate</th><th style="padding:4px;text-align:right">Amount</th></tr>
+<tr><td style="padding:3px 4px">Cold Brew</td><td style="text-align:center">7</td><td style="text-align:right">200</td><td style="text-align:right">1,400</td></tr>
+<tr><td style="padding:3px 4px">Latte</td><td style="text-align:center">6</td><td style="text-align:right">170</td><td style="text-align:right">1,020</td></tr>
+<tr><td style="padding:3px 4px">Mocha</td><td style="text-align:center">4</td><td style="text-align:right">170</td><td style="text-align:right">680</td></tr>
+<tr><td style="padding:3px 4px">Americano</td><td style="text-align:center">3</td><td style="text-align:right">150</td><td style="text-align:right">450</td></tr>
+<tr><td style="padding:3px 4px">Cookie</td><td style="text-align:center">4</td><td style="text-align:right">80</td><td style="text-align:right">320</td></tr>
+<tr style="border-top:2px solid #111827;font-weight:900"><td style="padding:5px 4px" colspan="3">Total (18 orders, 24 items)</td><td style="text-align:right">₹3,870</td></tr>
+</table>
+<div style="margin-top:8px"><b>Amount in words:</b> Rupees three thousand eight hundred seventy only</div>
+<div style="margin-top:8px;background:#f3f4f6;border-radius:6px;padding:6px 8px"><b>Pay to</b><br>UPI: blacksheep@upi<br>A/c 0000 0000 0000 · IFSC XXXX0000000</div>
+<div class="sub" style="margin-top:8px;font-size:10px">Page 2: list of all 18 orders (number, date, time, items, amount) as proof.</div>
+<div style="text-align:right;margin-top:10px;font-size:10.5px">For Black Sheep<br><br><b>Authorised signatory</b></div>
+</div>
+</div>
+<div class="cap">A clean one-page bill with your details (set once in Admin), the organiser's, the items served grouped together, the total in figures and words, and how to pay. <b>Page 2</b> lists every order as proof, which is what their accounts team usually asks for.</div></div>
+
+<div><div class="label">4 · Send it</div>
+<div class="phone"><div class="top">ORDERS</div><div class="dim"></div>
+<div class="sheet">
+<div style="font-weight:900;font-size:18px">✓ Invoice BS-001 ready</div>
+<div class="sub" style="margin:2px 0 10px">Sunset Fest Pvt Ltd · ₹3,870 · due 8 Jan</div>
+<div class="btn green">Share on WhatsApp</div>
+<div class="g2" style="margin-top:8px"><div class="btn out" style="font-size:14px">✉ Email</div><div class="btn out" style="font-size:14px">⬇ Save PDF</div></div>
+<div class="btn out" style="margin-top:8px;font-size:14px">🔗 Copy link for them</div>
+<div class="note">WhatsApp and Email attach the PDF with a short message:<br><i>"Hi, please find Black Sheep's invoice BS-001 for coffee served against Sunset Fest coupons (13–14 Dec): ₹3,870, due 8 Jan. UPI: blacksheep@upi. Thank you!"</i></div>
+<div class="note">The link opens the invoice and the order list in a browser, with a Download PDF button. No login needed for them.</div>
+</div></div>
+<div class="cap">Share straight from the phone: <b>WhatsApp</b> or <b>Email</b> attach the PDF with a ready message, or send a <b>link</b> they can open and download any time. You can re-share it later from the invoice.</div></div>
+
+<div><div class="label">5 · Waiting for payment</div>
+<div class="phone"><div class="top">ORDERS</div>
+<div class="tabs"><span>Today</span><span>To make</span><span class="on" style="white-space:nowrap">Unpaid <span class="tag" style="background:#dc2626;color:#fff;white-space:nowrap">₹4,040</span></span><span>History</span></div>
+<div class="card" style="border:2px solid #bfdbfe">
+<div style="display:flex;justify-content:space-between;align-items:flex-start"><span><b style="font-size:16px">🧾 BS-001 · Sunset Fest</b><br><span class="sub">18 orders · sent 24 Dec · due 8 Jan</span></span><span class="tag" style="background:#dbeafe;color:#1e40af">INVOICED</span></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:6px"><span class="sub">Owed by organiser</span><span class="big" style="color:#1e40af">₹3,870</span></div>
+<div class="g2" style="margin-top:8px"><div class="btn green" style="font-size:14px">Got payment</div><div class="btn out" style="font-size:14px">Share again</div></div>
+<div style="display:flex;justify-content:space-between;margin-top:8px;font-size:13px;font-weight:800;color:#4b5563"><span>💬 Send reminder</span><span>View orders ›</span></div>
+</div>
+<div class="card" style="border:2px solid #fecaca">
+<div style="display:flex;justify-content:space-between"><b>#140 · Rahul</b><span class="tag" style="background:#fee2e2;color:#b91c1c">UNPAID</span></div>
+<div class="sub">13 Dec · 1× Latte</div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><span><span class="pill">Got UPI</span> <span class="pill">Got cash</span></span><b style="color:#b91c1c">₹170</b></div>
+</div>
+<div class="card" style="background:#f9fafb">
+<b>After "Got payment"</b>
+<div class="line"><span>Paid by</span><span><span class="pill on">Bank transfer</span> <span class="pill">UPI</span> <span class="pill">Cheque</span></span></div>
+<div class="line"><span>Amount</span><b>₹3,870</b></div>
+<div class="line"><span>Less TDS (if they cut it)</span><span class="sub">₹0</span></div>
+</div>
+</div>
+<div class="cap">The 18 orders fold into <b>one invoice card</b> in Unpaid, so the tab isn't flooded. <b>Got payment</b> marks all 18 paid on the day the money arrives (bank transfer, UPI or cheque). If the organiser deducts TDS, enter it and it's recorded, not lost. <b>Send reminder</b> sends a polite WhatsApp nudge.</div></div>
+
+<div><div class="label">6 · Admin → Settings: your details (once)</div>
+<div class="phone"><div class="top">ADMIN · INVOICE DETAILS</div>
+<div class="card">
+<div class="sec" style="margin-top:0">On every invoice</div>
+<div class="line"><span>Business name</span><b>Black Sheep</b></div>
+<div class="line"><span>Address</span><span class="sub">tap to add</span></div>
+<div class="line"><span>Phone / email</span><span class="sub">tap to add</span></div>
+<div class="line"><span>GSTIN</span><span class="sub">optional</span></div>
+<div class="line"><span>PAN</span><span class="sub">optional</span></div>
+</div>
+<div class="card">
+<div class="sec" style="margin-top:0">How they pay you</div>
+<div class="line"><span>UPI ID</span><span class="sub">tap to add</span></div>
+<div class="line"><span>Bank account</span><span class="sub">name · number · IFSC</span></div>
+</div>
+<div class="card">
+<div class="sec" style="margin-top:0">Numbering</div>
+<div class="line"><span>Invoice prefix</span><b>BS-</b></div>
+<div class="line"><span>Next number</span><b>001</b></div>
+<div class="line"><span>Logo</span><span class="sub">optional · upload</span></div>
+</div>
+<div class="card">
+<div class="sec" style="margin-top:0">Saved organisers</div>
+<div class="line"><span>Sunset Fest Pvt Ltd<br><span class="sub">1 invoice · ₹3,870 owed</span></span><span>›</span></div>
+</div>
+</div>
+<div class="cap">Fill your details <b>once</b>: they print on every invoice. Organisers are saved with their invoices, so the next event for the same organiser is one tap. This works for any bulk bill too (office orders, catering), not just coupons.</div></div>
+
+</div>
+</body></html>
