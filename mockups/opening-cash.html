@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opening cash</title>
+<style>
+:root{--ink:#111827;--muted:#4b5563;--line:#e5e7eb;--soft:#f3f4f6}
+*{box-sizing:border-box}body{margin:0;background:#e5e7eb;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1{font-size:20px;margin:20px 20px 4px}h2{font-size:17px;margin:4px 20px 10px;color:#374151}
+.lead{margin:0 20px 14px;color:#374151;font-size:14px;max-width:1240px;line-height:1.5}
+.row{display:flex;flex-wrap:wrap;gap:22px;padding:0 20px 26px;align-items:flex-start}
+.phone{width:375px;height:760px;background:#f9fafb;border-radius:28px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.18);position:relative}
+.label{font-weight:800;font-size:15px;margin-bottom:8px}.cap{width:375px;font-size:13px;color:#374151;margin-top:8px;line-height:1.45}.cap b{color:var(--ink)}
+.top{background:#111827;color:#fff;padding:14px 16px;font-weight:800;letter-spacing:2px;font-size:13px}
+.pill{border:1.5px solid #d1d5db;border-radius:999px;padding:5px 10px;font-size:12.5px;font-weight:800;white-space:nowrap;background:#fff;display:inline-block}
+.pill.on{background:#111827;color:#fff;border-color:#111827}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:22px 22px 0 0;padding:16px}
+.btn{border-radius:12px;padding:12px;text-align:center;font-weight:900;font-size:15px}
+.dark{background:#111827;color:#fff}.out{border:2px solid #d1d5db}.sel{background:#111827;color:#fff;border:2px solid #111827}
+.green{background:#16a34a;color:#fff}.red{background:#dc2626;color:#fff}
+.line{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--soft);font-size:14.5px}
+.line:last-child{border-bottom:0}
+.chk{width:24px;height:24px;border-radius:7px;border:2px solid #9ca3af;display:inline-grid;place-items:center;margin-right:9px;font-size:14px;font-weight:900;flex-shrink:0}
+.chk.on{background:#16a34a;border-color:#16a34a;color:#fff}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;margin:10px 12px}
+.big{font-size:26px;font-weight:900}
+.tag{border-radius:999px;padding:2px 8px;font-size:11px;font-weight:900;white-space:nowrap}
+.sec{font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin:12px 0 6px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.note{font-size:12.5px;color:#374151;background:#f3f4f6;border-radius:10px;padding:8px 10px;margin-top:8px}
+.tabs{display:flex;background:#f3f4f6;border:1px solid var(--line);border-radius:12px;padding:3px;margin:10px 12px;font-size:13px;font-weight:700}
+.tabs span{flex:1;text-align:center;padding:7px 0;border-radius:9px;color:#4b5563}.tabs .on{background:#fff;color:#111827;box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.sub{font-size:12px;color:#6b7280}
+.amt{font-weight:900}
+</style></head><body>
+<h1>Opening cash and the cash box</h1>
+<p class="lead">The app asks how much cash is in the box when the first order of the day is taken. You can skip it with <b>Do it later</b>. Cash taken out or put in during the day gets one tap, and at closing the app tells you what should be in the box. <i>Amounts are examples.</i></p>
+
+<div class="row">
+
+<div><div class="label">1 · First order of the day</div>
+<div class="phone"><div class="top">POS</div><div class="dim"></div>
+<div class="sheet">
+<div style="font-weight:900;font-size:19px">💵 Cash in the box to start?</div>
+<div class="sub" style="margin:2px 0 10px">Thursday 25 Dec · before the first order</div>
+<div style="border:2px solid #111827;border-radius:12px;padding:10px 12px;font-size:28px;font-weight:900">₹ 1,500</div>
+<div class="chips" style="margin-top:10px"><span class="pill on">₹1,500 · left yesterday</span><span class="pill">₹0</span><span class="pill">₹500</span><span class="pill">₹1,000</span><span class="pill">₹2,000</span></div>
+<div class="note" style="margin-top:10px">Yesterday you left <b>₹1,500</b> in the box when you closed, so it's filled in. Change it if someone took some out.</div>
+<div class="btn dark" style="margin-top:12px">Save · ₹1,500</div>
+<div class="g2" style="margin-top:8px"><div class="btn out" style="font-size:14px">Do it later</div><div class="btn out" style="font-size:14px">No cash today</div></div>
+</div></div>
+<div class="cap">It shows once a day, before the first order. If yesterday's closing amount is saved, it's already filled in. Owner and staff can both answer it.</div></div>
+
+<div><div class="label">2 · If you tapped "Do it later"</div>
+<div class="phone"><div class="top">POS</div>
+<div class="card" style="background:#fef3c7;border:1.5px solid #f59e0b;display:flex;justify-content:space-between;align-items:center"><span><b>💵 Opening cash not added</b><br><span class="sub">Add it so the evening count works</span></span><span class="pill on" style="background:#92400e;border-color:#92400e">Add</span></div>
+<div class="card"><b>Menu</b><div class="g2" style="margin-top:8px"><div class="btn out">Latte</div><div class="btn out">Cold Brew</div><div class="btn out">Mocha</div><div class="btn out">Americano</div></div></div>
+<div class="note" style="margin:10px 12px">The orders go through as normal. A small yellow strip stays on top of POS until it's added. It's also flagged in Day check.</div>
+</div>
+<div class="cap">Orders are never blocked. The reminder sits on top until you add it, and you can add it any time that day (even at closing).</div></div>
+
+<div><div class="label">3 · Cash in / out during the day</div>
+<div class="phone"><div class="top">ORDERS · CASH BOX</div><div class="dim"></div>
+<div class="sheet">
+<div style="font-weight:900;font-size:18px">Cash box · today</div>
+<div class="line"><span>Started with</span><b>₹1,500</b></div>
+<div class="line"><span>+ Cash orders</span><b>₹3,240</b></div>
+<div class="line"><span>− Change given</span><b>₹180</b></div>
+<div class="line"><span>− Milk from shop</span><b>₹340</b></div>
+<div class="line"><span>− Owner took</span><b>₹2,000</b></div>
+<div class="line" style="border-top:2px solid #111827;font-size:17px"><span><b>Should be in the box</b></span><b>₹2,220</b></div>
+<div class="sec">Add</div>
+<div class="g2"><div class="btn out" style="font-size:14px">− Took cash out</div><div class="btn out" style="font-size:14px">+ Put cash in</div></div>
+<div class="note">Took out: what for (<b>bought milk</b>, ice, <b>owner took</b>, bank deposit…) and the amount. Spending for the cart can also go into Expenses in one tap.</div>
+</div></div>
+<div class="cap">One button for any cash that leaves or comes into the box that isn't an order. The running total shows what should be there right now.</div></div>
+
+<div><div class="label">4 · Closing: count and leave for tomorrow</div>
+<div class="phone"><div class="top">ADMIN · DAY CHECK</div>
+<div class="card">
+<b>💵 Cash count</b>
+<div class="line"><span>Should be in the box</span><b>₹2,220</b></div>
+<div class="line"><span>Counted</span><b>₹2,200</b></div>
+<div class="line" style="color:#b91c1c"><span><b>Short by</b></span><b>₹20</b></div>
+<div class="note">Small difference. Add a note if you know why (e.g. "gave ₹20 less change").</div>
+</div>
+<div class="card">
+<b>Leave in the box for tomorrow</b>
+<div class="chips" style="margin-top:8px"><span class="pill">All ₹2,200</span><span class="pill on">₹1,500</span><span class="pill">₹1,000</span><span class="pill">₹0</span></div>
+<div class="line"><span>Taking home</span><b>₹700</b></div>
+<div class="sub">Tomorrow's opening cash will be filled in as ₹1,500.</div>
+</div>
+<div class="btn dark" style="margin:10px 12px">✓ Close the day</div>
+</div>
+<div class="cap">At closing, count the cash and the app shows whether you're short or over. Choose how much stays in the box: that's tomorrow's opening, and the rest shows as taken home.</div></div>
+
+</div>
+
+<h2 style="margin-top:20px">Extra things that help (my suggestions)</h2>
+<ul class="lead" style="max-width:820px">
+<li><b>Edit later, with a record:</b> the opening amount can be changed that day; the app keeps who changed it and when.</li>
+<li><b>Event days / two boxes:</b> skip for now. One box per day keeps it simple; we can add a second box later if you need it.</li>
+<li><b>Mismatch history:</b> Day check shows a small list of past days that were short or over, so a pattern is easy to spot.</li>
+<li><b>Staff:</b> staff can add opening cash and cash in/out, but only the owner can edit past days.</li>
+</ul>
+</body></html>

@@ -82,3 +82,12 @@ Full page: `event-invoice-total.png`; each phone: `event-invoice-total-1…4.png
 2. New invoice: bill to, what it's for, total amount, GST, due date.
 3. The PDF: one line, total in figures and words, pay-to.
 4. Share on WhatsApp / Email / PDF; later Got payment (bank / UPI / cheque, TDS), optionally clearing the event's coupon orders from Unpaid.
+
+## Opening cash and the cash box (`opening-cash.html`)
+
+Full page: `opening-cash.png`; each phone: `opening-cash-1…4.png`. Example amounts.
+
+1. First order of the day: "Cash in the box to start?", filled from what was left yesterday; Save / Do it later / No cash today.
+2. Do it later: orders still go through; a yellow strip on POS until it's added.
+3. Cash box: started with + cash orders − change − cash out (milk, owner took…) = should be in the box; Took cash out / Put cash in.
+4. Closing: count, short/over, choose what stays for tomorrow (tomorrow's opening), rest = taken home.
